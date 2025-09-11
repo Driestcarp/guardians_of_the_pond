@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://bmh3djvxe7a0u"]
+
+[ext_resource type="Texture2D" uid="uid://c5hk8eudx2x3l" path="res://assets/Fly.png" id="1_fo8pc"]
+[ext_resource type="Script" path="res://fluga.gd" id="1_jxpci"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ue5ts"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xugxa"]
+atlas = ExtResource("1_fo8pc")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq0sl"]
+atlas = ExtResource("1_fo8pc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1p63"]
+atlas = ExtResource("1_fo8pc")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vntoo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xugxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq0sl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1p63")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq0sl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Fluga" type="CharacterBody2D"]
+rotation = -1.5708
+script = ExtResource("1_jxpci")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ue5ts")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 3
+texture_repeat = 1
+position = Vector2(1.25, 4.5)
+scale = Vector2(1.25, 1.25)
+sprite_frames = SubResource("SpriteFrames_vntoo")
+autoplay = "default"
