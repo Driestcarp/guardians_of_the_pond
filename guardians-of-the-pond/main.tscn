@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=4 uid="uid://cu5prug720pb4"]
+[gd_scene load_steps=9 format=4 uid="uid://cu5prug720pb4"]
 
 [ext_resource type="Texture2D" uid="uid://q6cjnjedldtk" path="res://assets/grass_tileset_64x64.png" id="1_5gio8"]
 [ext_resource type="PackedScene" uid="uid://bmh3djvxe7a0u" path="res://fluga.tscn" id="1_ls2sh"]
 [ext_resource type="PackedScene" uid="uid://cnmfob25rulwi" path="res://tower.tscn" id="3_2tvp4"]
 [ext_resource type="PackedScene" uid="uid://cvbpgtdlrqvxp" path="res://menu_test.tscn" id="4_gpmjs"]
+[ext_resource type="PackedScene" uid="uid://j3dvqha656r1" path="res://spawner_test.tscn" id="5_r6pik"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vdts3"]
 texture = ExtResource("1_5gio8")
@@ -211,3 +212,12 @@ position = Vector2(1, 1)
 position = Vector2(451, 192)
 
 [node name="Control" parent="." instance=ExtResource("4_gpmjs")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 0
+
+[node name="Node2D" parent="." instance=ExtResource("5_r6pik")]
+position = Vector2(2, 556)
