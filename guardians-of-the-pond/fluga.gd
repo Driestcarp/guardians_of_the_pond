@@ -15,6 +15,21 @@ func take_damage(amount: int) -> void:
 	hp -= amount
 	if hp <= 0:
 		die()
+	else:
+		flash_hurt()
+
+func flash_hurt() -> void:
+	var sprite = get_child(1)
+	var current_frame = sprite.frame
+	sprite.play("taking_damage")
+	sprite.frame = current_frame   # keep same frame index
+
+	# After 0.2s, switch back
+	await get_tree().create_timer(0.2).timeout
+	if hp > 0 and sprite.is_inside_tree():
+		var f = sprite.frame
+		sprite.play("default")
+		sprite.frame = f   # sync frame back
 		
 func die():
 	queue_free()
