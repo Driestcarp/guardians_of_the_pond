@@ -32,7 +32,6 @@ func _process(delta: float) -> void:
 	var angle_to_enemy = position.direction_to(first_enemy_in_ramge_pos)
 	var distance_to_enemy = position.distance_to(first_enemy_in_ramge_pos)
 	
-	
 	if (mouse_is_hovering and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and can_move):
 		is_picked_up = true
 	

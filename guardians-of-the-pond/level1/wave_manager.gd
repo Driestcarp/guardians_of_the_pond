@@ -7,7 +7,6 @@ var current_wave := 0
 var spawning := false
 
 func _ready() -> void:
-	print("AAAAAAAAAAAAAA")
 	enemy_path = get_parent()
 	start_wave(current_wave)
 	
