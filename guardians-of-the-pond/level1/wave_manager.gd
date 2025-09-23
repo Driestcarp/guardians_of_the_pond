@@ -7,8 +7,8 @@ var current_wave := 0
 var spawning := false
 
 func _ready() -> void:
+	print("AAAAAAAAAAAAAA")
 	enemy_path = get_parent()
-	print(enemy_path)
 	start_wave(current_wave)
 	
 func start_wave(wave_index: int) -> void:
@@ -29,8 +29,10 @@ func spawn_wave(wave: Dictionary) -> void:
 			spawn_enemy(enemy_scene)
 			await get_tree().create_timer(rate).timeout
 	spawning = false
+	while get_parent().get_children().size() > 1:
+		await get_tree().process_frame
 	current_wave += 1
-	await get_tree().create_timer(tbw).timeout
+	#await get_tree().create_timer(tbw).timeout
 	start_wave(current_wave)
 	
 func spawn_enemy(scene: PackedScene) -> void:
