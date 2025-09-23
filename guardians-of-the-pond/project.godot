@@ -11,9 +11,15 @@ config_version=5
 [application]
 
 config/name="Guardians of the Pond"
-config/features=PackedStringArray("4.3", "Forward Plus")
+run/main_scene="uid://cu5prug720pb4"
+config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+WaveDataLvl1="*res://wavedata/waveDataLvl1.gd"
 
 [display]
 
+window/size/mode=2
 window/stretch/mode="viewport"

@@ -1,0 +1,40 @@
+extends Node2D
+
+@export var enemy_path :  Path2D
+@export var tbw := 5
+
+var current_wave := 0
+var spawning := false
+
+func _ready() -> void:
+	enemy_path = get_parent()
+	print(enemy_path)
+	start_wave(current_wave)
+	
+func start_wave(wave_index: int) -> void:
+	if wave_index >= WaveDataLvl1.waves.size():
+		spawning = false
+		print("ALL WAVES COMPLETED!")
+		return
+	spawning = true
+	var wave = WaveDataLvl1.waves[wave_index]
+	spawn_wave(wave)
+	
+func spawn_wave(wave: Dictionary) -> void:
+	for group in wave.enemies:
+		var enemy_scene: PackedScene = load(group.type)
+		var count: int = group.count
+		var rate: float = group.spawn_rate
+		for i in count:
+			spawn_enemy(enemy_scene)
+			await get_tree().create_timer(rate).timeout
+	spawning = false
+	current_wave += 1
+	await get_tree().create_timer(tbw).timeout
+	start_wave(current_wave)
+	
+func spawn_enemy(scene: PackedScene) -> void:
+	var enemy = scene.instantiate()
+	var follower := PathFollow2D.new()
+	enemy_path.add_child(follower)
+	follower.add_child(enemy)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=4 uid="uid://cu5prug720pb4"]
 
 [ext_resource type="Texture2D" uid="uid://q6cjnjedldtk" path="res://assets/grass_tileset_64x64.png" id="1_5gio8"]
-[ext_resource type="PackedScene" uid="uid://bmh3djvxe7a0u" path="res://fluga.tscn" id="1_ls2sh"]
+[ext_resource type="PackedScene" uid="uid://b2tw8hh58e53a" path="res://wave_manager.tscn" id="2_7mycd"]
 [ext_resource type="PackedScene" uid="uid://cnmfob25rulwi" path="res://tower.tscn" id="3_2tvp4"]
 [ext_resource type="PackedScene" uid="uid://cvbpgtdlrqvxp" path="res://menu_test.tscn" id="4_gpmjs"]
 [ext_resource type="PackedScene" uid="uid://j3dvqha656r1" path="res://spawner_test.tscn" id="5_r6pik"]
@@ -200,11 +200,8 @@ tile_set = SubResource("TileSet_fh7f4")
 [node name="Path2D" type="Path2D" parent="."]
 curve = SubResource("Curve2D_ogi8c")
 
-[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+[node name="WaveManager" parent="Path2D" instance=ExtResource("2_7mycd")]
 position = Vector2(98, 79)
-
-[node name="Fluga" parent="Path2D/PathFollow2D" instance=ExtResource("1_ls2sh")]
-position = Vector2(1, 1)
 
 [node name="Towers" type="Node2D" parent="."]
 

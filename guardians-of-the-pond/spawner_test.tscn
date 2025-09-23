@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://j3dvqha656r1"]
 
 [ext_resource type="Texture2D" uid="uid://7dtn7in2jqw3" path="res://icon.svg" id="1_pe2v0"]
-[ext_resource type="Script" path="res://spawner_test.gd" id="1_woubt"]
+[ext_resource type="Script" uid="uid://klihh613tyng" path="res://spawner_test.gd" id="1_woubt"]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_woubt")
