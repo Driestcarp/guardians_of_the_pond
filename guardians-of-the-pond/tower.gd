@@ -41,11 +41,14 @@ func _process(delta: float) -> void:
 	
 	if (!is_picked_up and distance_to_enemy < range):
 		rotation = angle_to_enemy.angle()
+		attack_enemy(first_enemy_in_ramge_pos)
 	
 	if (is_picked_up):
 		position = get_global_mouse_position()
 	
-
+func attack_enemy(enemy)
+	pass
+	
 func _on_area_2d_2_mouse_entered() -> void:
 	get_child(0).get_child(0).show()
 	mouse_is_hovering = true
