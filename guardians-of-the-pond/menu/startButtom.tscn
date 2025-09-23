@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6b8t0br8u42d"]
+
+[ext_resource type="Texture2D" uid="uid://kl7q8v5fuqmt" path="res://assets/sprites/Start button.png" id="1_c2t1m"]
+
+[node name="StartButtom" type="Node2D"]
+
+[node name="TextureButton" type="TextureButton" parent="."]
+texture_filter = 1
+offset_left = 1.0
+offset_top = -2.0
+offset_right = 257.0
+offset_bottom = 254.0
+texture_normal = ExtResource("1_c2t1m")
+stretch_mode = 0

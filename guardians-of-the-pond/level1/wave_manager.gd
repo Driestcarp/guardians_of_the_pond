@@ -37,5 +37,5 @@ func spawn_wave(wave: Dictionary) -> void:
 func spawn_enemy(scene: PackedScene) -> void:
 	var enemy = scene.instantiate()
 	var follower := PathFollow2D.new()
-	enemy_path.add_child(follower)
+	enemy_path.add_child.call_deferred(follower)
 	follower.add_child(enemy)

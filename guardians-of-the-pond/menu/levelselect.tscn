@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://cccb7d1xwojqh"]
+
+[ext_resource type="Texture2D" uid="uid://ba10ofp285sg0" path="res://assets/sprites/buttons/level1button.png" id="1_dbw3c"]
+[ext_resource type="Script" uid="uid://e8yslg8r2dnw" path="res://menu/levelselect.gd" id="1_skn4m"]
+[ext_resource type="Texture2D" uid="uid://c0jgjxcvoc7nf" path="res://assets/sprites/buttons/level1buttonpressed.png" id="2_skn4m"]
+[ext_resource type="Texture2D" uid="uid://ck05n1obcq8o5" path="res://assets/sprites/buttons/level2button.png" id="4_5jvx8"]
+[ext_resource type="Texture2D" uid="uid://324t6d4tj26k" path="res://assets/sprites/buttons/level2buttonpressed.png" id="5_b2enr"]
+[ext_resource type="Texture2D" uid="uid://bs8uweb1sr0dd" path="res://assets/sprites/buttons/level3button.png" id="6_mqn73"]
+[ext_resource type="Texture2D" uid="uid://c2sk0mrw0k3oe" path="res://assets/sprites/buttons/level3buttonpressed.png" id="7_7t6uy"]
+
+[node name="Levelselect" type="Node2D"]
+script = ExtResource("1_skn4m")
+
+[node name="Level1" type="TextureButton" parent="."]
+texture_filter = 1
+offset_right = 128.0
+offset_bottom = 128.0
+pivot_offset = Vector2(64, 64)
+texture_normal = ExtResource("1_dbw3c")
+texture_pressed = ExtResource("2_skn4m")
+stretch_mode = 0
+
+[node name="Level2" type="TextureButton" parent="."]
+texture_filter = 1
+offset_left = 128.0
+offset_right = 256.0
+offset_bottom = 128.0
+pivot_offset = Vector2(64, 64)
+texture_normal = ExtResource("4_5jvx8")
+texture_pressed = ExtResource("5_b2enr")
+stretch_mode = 0
+
+[node name="Level3" type="TextureButton" parent="."]
+texture_filter = 1
+offset_left = 256.0
+offset_right = 384.0
+offset_bottom = 128.0
+pivot_offset = Vector2(64, 64)
+texture_normal = ExtResource("6_mqn73")
+texture_pressed = ExtResource("7_7t6uy")
+stretch_mode = 0
+
+[connection signal="button_down" from="Level1" to="." method="_on_texture_button_button_down"]
+[connection signal="pressed" from="Level1" to="." method="_on_texture_button_pressed"]
+[connection signal="button_down" from="Level2" to="." method="_on_level_2_button_down"]
+[connection signal="pressed" from="Level2" to="." method="_on_level_2_pressed"]
+[connection signal="button_down" from="Level3" to="." method="_on_level_3_button_down"]
+[connection signal="pressed" from="Level3" to="." method="_on_level_3_pressed"]

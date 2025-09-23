@@ -1,0 +1,18 @@
+extends Control
+var level 
+
+#func _on_button_pressed() -> void:
+#	get_tree().change_scene_to_file("res://level1/level1.tscn")
+
+
+
+
+func _on_texture_button_button_down() -> void:
+	get_child(1).scale = Vector2(0.9, 0.9)
+	pass # Replace with function body.
+
+
+func _on_texture_button_button_up() -> void:
+	get_child(1).scale = Vector2(1, 1)
+	get_tree().change_scene_to_file("res://menu/levelselect.tscn")
+	pass # Replace with function body.
