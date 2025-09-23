@@ -10,5 +10,10 @@ var waves := [
 		"enemies": [
 			{"type": "res://fluga.tscn", "count": 16, "spawn_rate": 1.5}
 		]
+	},
+	{
+		"enemies": [
+			{"type": "res://fluga.tscn", "count": 1000, "spawn_rate": 25}
+		]
 	}
 ]

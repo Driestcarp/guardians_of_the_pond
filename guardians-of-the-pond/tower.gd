@@ -59,9 +59,8 @@ func _process(delta: float) -> void:
 func attack_enemy(enemy):
 	if can_attack:
 		var tongue = load("res://tongue.tscn").instantiate()
-		#tongue.rotation = rotation
 		add_child(tongue)
-		enemy.get_child(0).take_damage(frog_damage)
+		tongue.attack(enemy, frog_damage)
 		can_attack = false
 		await get_tree().create_timer(1.0 / fire_rate).timeout
 		can_attack = true

@@ -203,6 +203,7 @@ tile_set = SubResource("TileSet_fh7f4")
 curve = SubResource("Curve2D_ogi8c")
 
 [node name="WaveManager2" parent="level_path" instance=ExtResource("3_3eoiw")]
+top_level = true
 scale = Vector2(0.602518, 0.606222)
 
 [node name="Towers" type="Node2D" parent="."]
