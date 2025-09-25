@@ -3,6 +3,8 @@ extends Node2D
 @export var enemy_path :  Path2D
 @export var tbw := 5
 
+signal wave_done()
+
 var current_wave := 0
 var spawning := false
 
@@ -31,6 +33,10 @@ func spawn_wave(wave: Dictionary) -> void:
 	while get_parent().get_children().size() > 1:
 		await get_tree().process_frame
 	current_wave += 1
+	
+	
+	wave_done.emit()
+	
 	#await get_tree().create_timer(tbw).timeout
 	start_wave(current_wave)
 	

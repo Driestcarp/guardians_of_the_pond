@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3 uid="uid://ctbe15pfn81ur"]
+
+[ext_resource type="Script" uid="uid://cqpsgwe0gbggf" path="res://Cards/player_hand.gd" id="1_2evut"]
+[ext_resource type="Texture2D" uid="uid://d4m7xgalhuwa2" path="res://assets/sprites/cardback.png" id="2_82wap"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82wap"]
+atlas = ExtResource("2_82wap")
+region = Rect2(0, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swem5"]
+atlas = ExtResource("2_82wap")
+region = Rect2(96, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hthu1"]
+atlas = ExtResource("2_82wap")
+region = Rect2(192, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdwcp"]
+atlas = ExtResource("2_82wap")
+region = Rect2(288, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2fp6"]
+atlas = ExtResource("2_82wap")
+region = Rect2(384, 0, 96, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2fki"]
+atlas = ExtResource("2_82wap")
+region = Rect2(480, 0, 96, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e1kp5"]
+animations = [{
+"frames": [{
+"duration": 120.0,
+"texture": SubResource("AtlasTexture_82wap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swem5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hthu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdwcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2fp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2fki")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="PlayerHand" type="Node2D"]
+script = ExtResource("1_2evut")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_e1kp5")
+autoplay = "default"
+frame_progress = 0.26672253
