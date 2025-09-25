@@ -26,7 +26,7 @@ func spawn_wave(wave: Dictionary) -> void:
 		var rate: float = group.spawn_rate
 		for i in count:
 			spawn_enemy(enemy_scene)
-			await get_tree().create_timer(rate).timeout
+			await get_tree().create_timer(1/rate).timeout
 	spawning = false
 	while get_parent().get_children().size() > 1:
 		await get_tree().process_frame
