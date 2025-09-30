@@ -99,7 +99,6 @@ func _on_area_2d_2_mouse_entered() -> void:
 func _on_area_2d_2_mouse_exited() -> void:
 	if get_parent().holding_tower == false:
 		gray_cirkle.hide()
-	
 	mouse_is_hovering = false
 	
 	if is_placed:
