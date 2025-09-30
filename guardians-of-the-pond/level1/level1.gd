@@ -1,12 +1,16 @@
 extends Node2D
 var hp = 10
 
+signal update_hp(hp: int)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	update_hp.emit(hp)
 
 func take_damage_from_enemy(damage_amount: int):
 	hp -= damage_amount
+	update_hp.emit(hp)
+
 	if hp <= 0:
 		you_lose("You let to many enemies get to the pond!")
 
