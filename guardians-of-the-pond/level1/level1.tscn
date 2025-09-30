@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4 uid="uid://cu5prug720pb4"]
+[gd_scene load_steps=12 format=4 uid="uid://cu5prug720pb4"]
 
 [ext_resource type="Script" uid="uid://046u2igqyrxo" path="res://level1/level1.gd" id="1_h8caf"]
 [ext_resource type="Texture2D" uid="uid://q6cjnjedldtk" path="res://assets/grass_tileset_64x64.png" id="2_wa0gs"]
@@ -6,7 +6,8 @@
 [ext_resource type="Script" path="res://level1/towers.gd" id="4_b3yy5"]
 [ext_resource type="PackedScene" uid="uid://cnmfob25rulwi" path="res://tower.tscn" id="4_tonir"]
 [ext_resource type="PackedScene" uid="uid://cvbpgtdlrqvxp" path="res://menu_test.tscn" id="5_dvyrq"]
-[ext_resource type="PackedScene" uid="uid://j3dvqha656r1" path="res://spawner_test.tscn" id="6_p26wo"]
+[ext_resource type="Texture2D" uid="uid://3hthqmsedf6q" path="res://assets/sprites/wooden board.png" id="7_27rla"]
+[ext_resource type="PackedScene" uid="uid://ctbe15pfn81ur" path="res://Cards/playerHand.tscn" id="7_b3yy5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vdts3"]
 texture = ExtResource("2_wa0gs")
@@ -213,6 +214,12 @@ script = ExtResource("4_b3yy5")
 [node name="Groda" parent="Towers" instance=ExtResource("4_tonir")]
 position = Vector2(1174, 288)
 
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(966, 1061)
+scale = Vector2(4.0187497, 4.0000005)
+texture = ExtResource("7_27rla")
+
 [node name="Control" parent="." instance=ExtResource("5_dvyrq")]
 anchors_preset = 0
 anchor_right = 0.0
@@ -221,5 +228,5 @@ grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 0
 
-[node name="Node2D" parent="." instance=ExtResource("6_p26wo")]
-position = Vector2(14, 964)
+[node name="PlayerHand" parent="." instance=ExtResource("7_b3yy5")]
+position = Vector2(1817, 944)
