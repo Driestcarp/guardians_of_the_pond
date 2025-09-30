@@ -8,14 +8,17 @@ var player_hand : Node2D
 
 var is_hovering = false
 var picked_up = false
-var can_be_palced = true
+
+var can_be_placed = true
+var can_be_placed_frogs = true
+var can_be_placed_path = true
 
 var x_pos_before_pickup
 var y_pos_before_pickup
 
 var first_mouse_input = true
 var is_colliding_with = 0
-var path :Path2D
+var path : TileMapLayer
 
 signal remove(card: Node2D)
 
@@ -23,7 +26,7 @@ signal remove(card: Node2D)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	path = get_parent().get_parent().get_child(3)
+	path = get_parent().get_parent().get_child(2)
 	player_hand = get_parent()
 	card = get_child(0)
 	frog = get_child(1)
@@ -41,7 +44,13 @@ func _process(delta: float) -> void:
 		frog.hide()
 		card.show()
 		
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and picked_up and first_mouse_input and can_be_palced:
+	var local_pos = path.to_local(get_global_mouse_position())  # converts global -> TileMap local
+	var tile = path.local_to_map(local_pos)   # converts local pos -> tile coords
+	var currtile = path.get_cell_atlas_coords( tile)
+	var allowed_y = [3, 4, 5]
+	can_be_placed_path = currtile.x == 0 and currtile.y in allowed_y
+	
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and picked_up and first_mouse_input and can_be_placed:
 		picked_up = false
 		if global_position.y >= 800:
 			position.y = y_pos_before_pickup
@@ -63,7 +72,13 @@ func _process(delta: float) -> void:
 		y_pos_before_pickup = position.y
 	
 	if picked_up:
+		can_be_placed = can_be_placed_frogs and can_be_placed_path
+		if can_be_placed:
+			red_range.hide()
+		else:
+			red_range.show()
 		var mouse_pos = get_global_mouse_position()
+			
 		mouse_pos.x = mouse_pos.x - card.get_child(0).shape.extents.x
 		mouse_pos.y = mouse_pos.y - card.get_child(0).shape.extents.y
 		#global_position = mouse_pos
@@ -99,12 +114,10 @@ func _on_frog_body_entered(body: Node2D) -> void:
 
 func _on_frog_area_entered(area: Area2D) -> void:
 	is_colliding_with += 1
-	can_be_palced = false
-	red_range.show()
+	can_be_placed_frogs = false
 
 
 func _on_frog_area_exited(area: Area2D) -> void:
 	is_colliding_with -= 1
 	if is_colliding_with <= 0:
-		can_be_palced = true
-		red_range.hide()
+		can_be_placed_frogs = true

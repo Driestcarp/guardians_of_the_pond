@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c5vsltshre6ow" path="res://assets/frogtop.png" id="2_iyb54"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x5prk"]
-radius = 35.014282
+radius = 24.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stebd"]
 bg_color = Color(0.14, 0.14, 0.14, 1)
@@ -31,7 +31,7 @@ collision_layer = 3
 shape = SubResource("CircleShape2D_x5prk")
 
 [node name="Node2D" type="Sprite2D" parent="Area2D/CollisionShape2D"]
-position = Vector2(-5, 3)
+position = Vector2(-3, 3)
 rotation = 1.5708
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_iyb54")
