@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://d4d7ppn0r8hny"]
+
+[ext_resource type="PackedScene" uid="uid://bdqmuicnvlyr" path="res://Cards/basecard.tscn" id="1_34b81"]
+[ext_resource type="Texture2D" uid="uid://b0fsp27574mea" path="res://assets/sprites/Frog.png" id="2_q04kg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55wcq"]
+atlas = ExtResource("2_q04kg")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l604y"]
+atlas = ExtResource("2_q04kg")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0sjd"]
+atlas = ExtResource("2_q04kg")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3h0do"]
+atlas = ExtResource("2_q04kg")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xph6d"]
+atlas = ExtResource("2_q04kg")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3qacx"]
+animations = [{
+"frames": [{
+"duration": 100.0,
+"texture": SubResource("AtlasTexture_55wcq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l604y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0sjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3h0do")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xph6d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="BaseFrogCard" type="Node2D"]
+
+[node name="Basecard" parent="." instance=ExtResource("1_34b81")]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(11, -85.00001)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_3qacx")
+autoplay = "default"
+frame_progress = 0.37162527
+
+[node name="Label" type="Label" parent="."]
+texture_filter = 1
+offset_left = -68.0
+offset_top = -9.0
+offset_right = 68.0
+offset_bottom = 101.0
+text = "This frog licks stuff to death. Yum"
+autowrap_mode = 3
