@@ -29,7 +29,10 @@ func spawn_wave(wave: Dictionary) -> void:
 			await get_tree().create_timer(1/rate).timeout
 	spawning = false
 	while get_parent().get_children().size() > 1:
+		if get_tree() == null:
+			return
 		await get_tree().process_frame
+		
 	current_wave += 1
 	#await get_tree().create_timer(tbw).timeout
 	start_wave(current_wave)
@@ -39,3 +42,4 @@ func spawn_enemy(scene: PackedScene) -> void:
 	var follower := PathFollow2D.new()
 	enemy_path.add_child.call_deferred(follower)
 	follower.add_child(enemy)
+	

@@ -1,23 +1,27 @@
-[gd_scene load_steps=5 format=3 uid="uid://cnmfob25rulwi"]
+[gd_scene load_steps=6 format=3 uid="uid://cnmfob25rulwi"]
 
 [ext_resource type="Script" uid="uid://iu5o2pq677lu" path="res://tower.gd" id="1_adb7g"]
 [ext_resource type="Texture2D" uid="uid://c5vsltshre6ow" path="res://assets/frogtop.png" id="2_iyb54"]
-[ext_resource type="Texture2D" uid="uid://bfpmthicxgakc" path="res://assets/circle.png" id="2_k1ox7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x5prk"]
-radius = 40.0
+radius = 35.014282
 
-[node name="Node2D" type="Node2D"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stebd"]
+bg_color = Color(0.14, 0.14, 0.14, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vedim"]
+bg_color = Color(0.6708487, 0, 0.06507604, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[node name="Frog" type="Node2D"]
 script = ExtResource("1_adb7g")
-
-[node name="Area2D" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("CircleShape2D_x5prk")
-
-[node name="Sprite2D" type="Sprite2D" parent="Area2D/CollisionShape2D"]
-modulate = Color(1, 1, 1, 0.196078)
-texture = ExtResource("2_k1ox7")
 
 [node name="Area2D2" type="Area2D" parent="."]
 
@@ -29,6 +33,31 @@ position = Vector2(-5, 3)
 rotation = 1.5708
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_iyb54")
+
+[node name="Area2D" type="StaticBody2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_x5prk")
+
+[node name="range_cirkle" type="Node" parent="."]
+
+[node name="gray" type="Panel" parent="range_cirkle"]
+modulate = Color(1, 1, 1, 0.3529412)
+offset_left = -198.0
+offset_top = -200.0
+offset_right = 202.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_stebd")
+
+[node name="red" type="Panel" parent="range_cirkle"]
+visible = false
+modulate = Color(1, 1, 1, 0.3529412)
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vedim")
 
 [connection signal="mouse_entered" from="Area2D2" to="." method="_on_area_2d_2_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D2" to="." method="_on_area_2d_2_mouse_exited"]

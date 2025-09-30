@@ -23,5 +23,4 @@ WaveDataLvl1="*res://level1/waveDataLvl1.gd"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=2
 window/stretch/mode="viewport"

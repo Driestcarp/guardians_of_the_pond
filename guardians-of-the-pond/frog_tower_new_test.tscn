@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://beb3myasgsn2w"]
+
+[ext_resource type="Texture2D" uid="uid://c5vsltshre6ow" path="res://assets/frogtop.png" id="1_4sl8m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ybt1i"]
+radius = 100.04499
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x8cqb"]
+radius = 566.30115
+
+[node name="frog_tower" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ybt1i")
+debug_color = Color(0.7603866, 0.33862406, 0.764665, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(12, 10)
+texture = ExtResource("1_4sl8m")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_x8cqb")

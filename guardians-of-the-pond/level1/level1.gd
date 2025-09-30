@@ -10,10 +10,15 @@ func take_damage_from_enemy(damage_amount: int):
 	if hp <= 0:
 		you_lose("You let to many enemies get to the pond!")
 
+func _process(delta: float) -> void:
+	if hp <= 0:
+		you_lose("You commited suicide!")
 
 func you_lose(reason_to_your_loss):
-	pass
-	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	print(reason_to_your_loss)
+	var overlay_screen = load("res://lose_screen.tscn").instantiate()
+	overlay_screen.reason = reason_to_your_loss
+	#overlay_screen.pause_mode = Control.PAUSE_MODE_PROCESS
+	var root = get_tree().root
+	root.add_child(overlay_screen)
+	get_tree().paused = true
