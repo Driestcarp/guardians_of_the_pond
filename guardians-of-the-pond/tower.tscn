@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cnmfob25rulwi"]
+[gd_scene load_steps=5 format=3 uid="uid://cnmfob25rulwi"]
 
 [ext_resource type="Script" uid="uid://iu5o2pq677lu" path="res://tower.gd" id="1_adb7g"]
 [ext_resource type="Texture2D" uid="uid://c5vsltshre6ow" path="res://assets/frogtop.png" id="2_iyb54"]
@@ -13,17 +13,11 @@ corner_radius_top_right = 200
 corner_radius_bottom_right = 200
 corner_radius_bottom_left = 200
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vedim"]
-bg_color = Color(0.6708487, 0, 0.06507604, 1)
-corner_radius_top_left = 200
-corner_radius_top_right = 200
-corner_radius_bottom_right = 200
-corner_radius_bottom_left = 200
-
 [node name="Frog" type="Node2D"]
 script = ExtResource("1_adb7g")
 
 [node name="Area2D" type="Area2D" parent="."]
+process_mode = 3
 z_index = 1
 collision_layer = 3
 
@@ -37,23 +31,16 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_iyb54")
 
 [node name="range_cirkle" type="Node2D" parent="."]
+process_mode = 3
 
 [node name="gray" type="Panel" parent="range_cirkle"]
-modulate = Color(1, 1, 1, 0.3529412)
-offset_left = -198.0
-offset_top = -200.0
-offset_right = 202.0
-offset_bottom = 200.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_stebd")
-
-[node name="red" type="Panel" parent="range_cirkle"]
-visible = false
 modulate = Color(1, 1, 1, 0.3529412)
 offset_left = -200.0
 offset_top = -200.0
 offset_right = 200.0
 offset_bottom = 200.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_vedim")
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stebd")
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_2_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_2_mouse_exited"]

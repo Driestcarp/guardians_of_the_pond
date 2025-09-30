@@ -1,5 +1,5 @@
 extends Node2D
-var hp = 10
+var hp = 100
 
 signal update_hp(hp: int)
 
