@@ -19,7 +19,7 @@ func get_first_enemy():
 	var first_enemy_in_range 
 	if enemys.size() > 0:
 		for enemy in enemys: 
-			if position.distance_to(enemy.position) < tower_range:
+			if global_position.distance_to(enemy.global_position) < tower_range:
 				if !first_enemy_in_range:
 					first_enemy_in_range = enemy
 				elif enemy.progress_ratio > first_enemy_in_range.progress_ratio:
@@ -36,9 +36,9 @@ func _process(delta: float) -> void:
 	var first_enemy_in_range = get_first_enemy()
 	if !first_enemy_in_range:
 		return
-	var first_enemy_in_range_pos = first_enemy_in_range.position
-	var angle_to_enemy = position.direction_to(first_enemy_in_range_pos)
-	var distance_to_enemy = position.distance_to(first_enemy_in_range_pos)
+	var first_enemy_in_range_pos = first_enemy_in_range.global_position
+	var angle_to_enemy = global_position.direction_to(first_enemy_in_range_pos)
+	var distance_to_enemy = global_position.distance_to(first_enemy_in_range_pos)
 	
 	
 	if (distance_to_enemy < tower_range):

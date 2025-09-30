@@ -12,7 +12,7 @@ var card_width
 func _ready() -> void:
 	refresh_hand()
 	var wavemanager = get_parent().get_node("level_path").get_node("WaveManager2")
-	print(wavemanager)
+	
 	wavemanager.connect("wave_done", Callable(self, "_on_wave_done"))
 
 func _process(delta: float) -> void:
@@ -45,7 +45,6 @@ func _on_card_removal(card):
 	update_hand_position()
 	
 func refresh_hand():
-	print("Aaaaaaaaaaaaaaaaaaaaaaa")
 	var basecard = preload("res://Cards/basecard.tscn")
 	for i in range(HAND_COUNT):
 		if player_hand.size() != 5:

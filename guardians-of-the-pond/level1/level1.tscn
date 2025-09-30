@@ -210,7 +210,6 @@ top_level = true
 scale = Vector2(0.602518, 0.606222)
 
 [node name="Towers" type="Node2D" parent="."]
-position = Vector2(98, 1)
 
 [node name="Control" parent="." instance=ExtResource("5_dvyrq")]
 z_index = 4
