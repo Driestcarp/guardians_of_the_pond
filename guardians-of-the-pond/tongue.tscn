@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://cfbg3u44jd0hn"]
 
 [ext_resource type="Texture2D" uid="uid://d05npan7ix72p" path="res://assets/frog_tugnue.png" id="1_mrl43"]
-[ext_resource type="Script" uid="uid://bq412wtre55lx" path="res://tongue.gd" id="1_ttv1u"]
+[ext_resource type="Script" uid="uid://c4vqopjbu6lmu" path="res://tongue.gd" id="1_ttv1u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2vjca"]
 atlas = ExtResource("1_mrl43")

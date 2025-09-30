@@ -1,23 +1,16 @@
 extends Node2D
-var mouse_is_hovering = false
-var is_picked_up = false
-var can_move = true
-var tower_range = 200
-var frog_damage = 1
-var fire_rate = 2
+@export var tower_range = 200
+@export var frog_damage = 1
+@export var fire_rate = 2
 var can_attack = true
-var is_placed = false
-var need_to_click = false
 
 
-var red_circle: Panel
 var gray_cirkle: Panel
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	gray_cirkle = get_child(1).get_child(0)
-	red_circle = get_child(1).get_child(1)
 	gray_cirkle.hide()
-	red_circle.hide()
 	pass # Replace with function body.
 	
 func get_first_enemy():
@@ -31,7 +24,6 @@ func get_first_enemy():
 					first_enemy_in_range = enemy
 				elif enemy.progress_ratio > first_enemy_in_range.progress_ratio:
 					first_enemy_in_range = enemy
-	
 	if first_enemy_in_range:
 		return first_enemy_in_range
 	else:
@@ -40,7 +32,6 @@ func get_first_enemy():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
-	temp_move_function()
 	
 	var first_enemy_in_range = get_first_enemy()
 	if !first_enemy_in_range:
@@ -50,34 +41,13 @@ func _process(delta: float) -> void:
 	var distance_to_enemy = position.distance_to(first_enemy_in_range_pos)
 	
 	
-	if (!is_picked_up and distance_to_enemy < tower_range):
+	if (distance_to_enemy < tower_range):
 		rotation = angle_to_enemy.angle()
 		attack_enemy(first_enemy_in_range)
 
 
 
-func temp_move_function(): #should be moved to cardmanager code.
-	if (mouse_is_hovering and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and can_move):
-		get_parent().holding_tower = true
-		is_picked_up = true
-		need_to_click = false
-	
-	if(!Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_picked_up and can_be_placed() and !need_to_click):
-		can_move = false
-		is_picked_up = false
-		get_parent().holding_tower = false
-	elif (!Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_picked_up and !can_be_placed()):
-		need_to_click = true
-			
-	if (is_picked_up):
-		position = get_global_mouse_position()
 
-
-func can_be_placed():
-	if get_parent().can_be_placed == 0:
-		return true
-	return false
-	#return true
 	
 func attack_enemy(enemy):
 	if can_attack:
@@ -89,23 +59,8 @@ func attack_enemy(enemy):
 		can_attack = true
 	
 func _on_area_2d_2_mouse_entered() -> void:
-	if get_parent().holding_tower == false:
-		gray_cirkle.show()
-	mouse_is_hovering = true
-	if is_placed:
-		get_parent().can_be_placed += 1
+	gray_cirkle.show()
 
 
 func _on_area_2d_2_mouse_exited() -> void:
-	if get_parent().holding_tower == false:
-		gray_cirkle.hide()
-	mouse_is_hovering = false
-	
-	if is_placed:
-		get_parent().can_be_placed -= 1
-		
-	if can_move == false:
-		is_placed = true
-	
-func function_to_be_put_in_card_manager():
-	pass
+	gray_cirkle.hide()

@@ -37,12 +37,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if global_position.y < 800:#position.y < player_hand.HAND_Y_POS - player_hand.position.y -100:
-		card.hide()
-		frog.show()
-	else:
-		frog.hide()
-		card.show()
+	
 		
 	var local_pos = path.to_local(get_global_mouse_position())  # converts global -> TileMap local
 	var tile = path.local_to_map(local_pos)   # converts local pos -> tile coords
@@ -60,9 +55,6 @@ func _process(delta: float) -> void:
 			var tower_instance = tower_scene.instantiate()
 			tower_instance.position = get_global_mouse_position()
 			get_parent().get_parent().get_child(4).add_child(tower_instance)
-			tower_instance.is_picked_up = false
-			tower_instance.can_move = false
-			tower_instance.is_placed = true
 			remove.emit(self)
 		
 			
@@ -72,6 +64,13 @@ func _process(delta: float) -> void:
 		y_pos_before_pickup = position.y
 	
 	if picked_up:
+		if global_position.y < 800:#position.y < player_hand.HAND_Y_POS - player_hand.position.y -100:
+			card.hide()
+			frog.show()
+		else:
+			frog.hide()
+			card.show()
+			
 		can_be_placed = can_be_placed_frogs and can_be_placed_path
 		if can_be_placed:
 			red_range.hide()

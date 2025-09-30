@@ -45,6 +45,7 @@ func _on_card_removal(card):
 	update_hand_position()
 	
 func refresh_hand():
+	print("Aaaaaaaaaaaaaaaaaaaaaaa")
 	var basecard = preload("res://Cards/basecard.tscn")
 	for i in range(HAND_COUNT):
 		if player_hand.size() != 5:
