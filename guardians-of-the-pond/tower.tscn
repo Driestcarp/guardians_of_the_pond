@@ -40,7 +40,7 @@ visible = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_x5prk")
 
-[node name="range_cirkle" type="Node" parent="."]
+[node name="range_cirkle" type="Node2D" parent="."]
 
 [node name="gray" type="Panel" parent="range_cirkle"]
 modulate = Color(1, 1, 1, 0.3529412)

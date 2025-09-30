@@ -9,9 +9,15 @@ var can_attack = true
 var is_placed = false
 var need_to_click = false
 
+
+var red_circle: Panel
+var gray_cirkle: Panel
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	get_child(0).get_child(0).hide()
+	gray_cirkle = get_child(2).get_child(0)
+	red_circle = get_child(2).get_child(1)
+	gray_cirkle.hide()
+	red_circle.hide()
 	pass # Replace with function body.
 	
 func get_first_enemy():
@@ -84,21 +90,25 @@ func attack_enemy(enemy):
 	
 func _on_area_2d_2_mouse_entered() -> void:
 	if get_parent().holding_tower == false:
-		get_child(0).get_child(0).show()
+		if can_be_placed():
+			gray_cirkle.show()
+		else:
+			red_circle.show()
 	mouse_is_hovering = true
 	if is_placed:
 		get_parent().can_be_placed += 1
-		print(get_parent().can_be_placed)
 
 
 func _on_area_2d_2_mouse_exited() -> void:
 	if get_parent().holding_tower == false:
-		get_child(0).get_child(0).hide()
+		if can_be_placed():
+			gray_cirkle.hide()
+		else:
+			red_circle.hide()
 	mouse_is_hovering = false
 	
 	if is_placed:
 		get_parent().can_be_placed -= 1
-		print(get_parent().can_be_placed)
 		
 	if can_move == false:
 		is_placed = true
