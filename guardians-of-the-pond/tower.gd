@@ -90,10 +90,7 @@ func attack_enemy(enemy):
 	
 func _on_area_2d_2_mouse_entered() -> void:
 	if get_parent().holding_tower == false:
-		if can_be_placed():
-			gray_cirkle.show()
-		else:
-			red_circle.show()
+		gray_cirkle.show()
 	mouse_is_hovering = true
 	if is_placed:
 		get_parent().can_be_placed += 1
@@ -101,10 +98,8 @@ func _on_area_2d_2_mouse_entered() -> void:
 
 func _on_area_2d_2_mouse_exited() -> void:
 	if get_parent().holding_tower == false:
-		if can_be_placed():
-			gray_cirkle.hide()
-		else:
-			red_circle.hide()
+		gray_cirkle.hide()
+	
 	mouse_is_hovering = false
 	
 	if is_placed:

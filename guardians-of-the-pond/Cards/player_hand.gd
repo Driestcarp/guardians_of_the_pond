@@ -1,0 +1,59 @@
+extends Node2D
+
+# Total cards in hand
+const HAND_COUNT := 5
+const HAND_Y_POS := 890
+
+var center_screen_x := 1920/2
+
+var player_hand = []
+var card_width
+
+func _ready() -> void:
+	refresh_hand()
+	var wavemanager = get_parent().get_node("level_path").get_node("WaveManager2")
+	print(wavemanager)
+	wavemanager.connect("wave_done", Callable(self, "_on_wave_done"))
+
+func _process(delta: float) -> void:
+	pass
+			
+func add_card_to_hand(card):
+	player_hand.insert(0, card)
+	update_hand_position()
+
+	
+func update_hand_position():
+	for i in range (player_hand.size()):
+		var new_position = Vector2(calculate_card_position(i), HAND_Y_POS - position.y)
+		var card = player_hand[i]
+		animate_card_to_pos(card, new_position)
+
+		
+func calculate_card_position(index):
+	var total_width = (player_hand.size() - 1 ) * card_width
+	var x_offset = center_screen_x - position.x + index * card_width - total_width / 2
+	return x_offset
+
+func animate_card_to_pos(card, new_pos):
+	var tween = get_tree().create_tween()
+	tween.tween_property(card, "position", new_pos, 0.2)
+
+func _on_card_removal(card):	
+	player_hand.erase(card)
+	card.queue_free()
+	update_hand_position()
+	
+func refresh_hand():
+	var basecard = preload("res://Cards/basecard.tscn")
+	for i in range(HAND_COUNT):
+		if player_hand.size() != 5:
+			var new_card = basecard.instantiate()
+			new_card.connect("remove", Callable(self, "_on_card_removal"))
+			card_width = new_card.get_child(0).get_child(0).shape.get_rect().size.x
+			add_child(new_card)
+			add_card_to_hand(new_card)
+	
+func _on_wave_done():
+	refresh_hand()
+	pass
