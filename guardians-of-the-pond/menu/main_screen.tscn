@@ -1,8 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://bshh3jckycpf8"]
+[gd_scene load_steps=5 format=3 uid="uid://bshh3jckycpf8"]
 
 [ext_resource type="Script" uid="uid://226kr4vvwufn" path="res://menu/main_screen.gd" id="1_tlfgv"]
 [ext_resource type="Texture2D" uid="uid://wlyd3sl0mhd5" path="res://assets/main_screen.png" id="2_gg6i1"]
 [ext_resource type="Texture2D" uid="uid://btwc6ylps4mm3" path="res://assets/sprites/buttons/Start button.png" id="3_tlfgv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tlfgv"]
+font_size = 74
 
 [node name="main_screen" type="Control"]
 layout_mode = 3
@@ -18,6 +21,21 @@ position = Vector2(960, 540)
 scale = Vector2(1.25, 1.05469)
 texture = ExtResource("2_gg6i1")
 
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 100.0
+scale = Vector2(9.804124, 10.824561)
+
+[node name="Label" type="Label" parent="Button"]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 100.0
+text = "Quit"
+label_settings = SubResource("LabelSettings_tlfgv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="TextureButton" type="TextureButton" parent="."]
 texture_filter = 1
 layout_mode = 0
@@ -29,5 +47,6 @@ pivot_offset = Vector2(128, 128)
 texture_normal = ExtResource("3_tlfgv")
 stretch_mode = 0
 
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="button_down" from="TextureButton" to="." method="_on_texture_button_button_down"]
 [connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]

@@ -18,3 +18,7 @@ func _on_texture_button_button_up() -> void:
 	get_child(1).scale = Vector2(1, 1)
 	get_tree().change_scene_to_file("res://menu/levelselect.tscn")
 	pass # Replace with function body.
+
+
+func _on_button_pressed() -> void:
+	get_tree().quit()

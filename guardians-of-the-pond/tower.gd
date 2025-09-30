@@ -14,8 +14,8 @@ var red_circle: Panel
 var gray_cirkle: Panel
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	gray_cirkle = get_child(2).get_child(0)
-	red_circle = get_child(2).get_child(1)
+	gray_cirkle = get_child(1).get_child(0)
+	red_circle = get_child(1).get_child(1)
 	gray_cirkle.hide()
 	red_circle.hide()
 	pass # Replace with function body.
