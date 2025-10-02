@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://7qo7gt8u8wdn"]
+
+[ext_resource type="Texture2D" uid="uid://kx6iyvw3p3oq" path="res://assets/sprites/sidecard.png" id="1_7mjws"]
+[ext_resource type="Script" uid="uid://6b2tn2il4e27" path="res://deckbuilder/sidecard.gd" id="1_hfpkc"]
+
+[node name="Sidecard" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hfpkc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_7mjws")
+
+[node name="NameLabel" type="Label" parent="Sprite2D"]
+offset_left = -23.0
+offset_top = -11.5
+offset_right = 44.0
+offset_bottom = 11.5
+
+[node name="CountLabel" type="Label" parent="Sprite2D"]
+offset_left = -50.0
+offset_top = -11.5
+offset_right = -27.0
+offset_bottom = 11.5
