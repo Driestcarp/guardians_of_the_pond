@@ -50,7 +50,7 @@ func refresh_deck_ui():
 		card_ui.card_clicked.connect(remove_from_deck)
 		for child in deck_list.get_children():
 			if child.card_data.card_id == card_id:
-				updateCount.emit()
+				updateCount.emit() #EMITTA BÅDE CARD_ID OCH COUNT DUMMER MÅSTE OXÅÅ HÅLA KOLL PÅ HUR MÅNGA VI HAR REDAN I DECK
 	deck_count_label.text = "Deck: %d/%d" % [current_deck.size(), DECK_LIMIT]
 	
 func remove_from_deck(card_id: String):
