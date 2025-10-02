@@ -3,10 +3,9 @@ extends Control
 var card_data: CardData
 signal card_clicked(card_id: String)
 
-var builder: Control
 func _ready() -> void:
-	builder = get_parent().get_parent().get_parent().get_parent()
-	builder.connect("updateCount", updateCount)
+	var builder = get_parent().get_parent().get_parent().get_parent()
+	builder.connect("updateCount", Callable(self, "_updateCount"))
 
 func set_card(data: CardData):
 	card_data = data
@@ -17,5 +16,6 @@ func _gui_input(event: InputEvent) -> void:
 		card_clicked.emit(card_data.card_id)
 
 
-func updateCount(count: int):
-	$Sprite2D/CountLabel.text = str(count)
+func _updateCount(count: int, card_id: String):
+	if card_id == card_data.card_id:
+		$Sprite2D/CountLabel.text = str(count)

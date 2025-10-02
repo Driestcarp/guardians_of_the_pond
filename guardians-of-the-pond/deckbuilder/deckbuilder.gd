@@ -4,55 +4,93 @@ extends Control
 @onready var deck_list = $HSplitContainer/DeckPanel/DeckList
 @onready var deck_count_label = $HSplitContainer/DeckPanel/DeckCountLabel
 
-signal updateCount(count: int)
+signal updateCount(count: int, card_id: String)
+signal updateCardCount(count: int, card_id: String)
 
 var collection: Dictionary = {
-	"Frog" : 30
+	"Frog": 30
 }
-var current_deck: Array[String] = []
+var current_deck: Array[deckCard] = []
 var DECK_LIMIT = 30
 
 
+var card_holder_scene = preload("res://deckbuilder/cardHolder.tscn")
+var card_ui_scene = preload("res://Cards/card_ui.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	load_collection()
+	load_card_count()
 
 func load_collection():
-	var card_ui_scene = preload("res://Cards/card_ui.tscn")
+	
 	for card_id in collection.keys():
+		print(card_id)
+		var card_holder = card_holder_scene.instantiate()
 		var card_res = load("res://Cards/resources/%s.tres" % card_id)		
 		print("Loaded:", card_id, "->", card_res)
-		for i in range(collection[card_id]):
-			var card_ui = card_ui_scene.instantiate()
-			card_ui.set_card(card_res)
-			card_ui.card_clicked.connect(add_to_deck)
-			collection_grid.add_child(card_ui)
-			
-		
-	pass
+		var card_ui = card_holder.get_node("CardUi")
+		card_ui.set_card(card_res)
+		card_ui.connect("card_clicked", Callable(self, "add_to_deck"))
+		collection_grid.add_child(card_holder)
+		card_holder.init(card_id)
+
+func load_card_count():
+	for card_id in collection.keys():
+		var tempcardcount = collection[card_id]
+		updateCardCount.emit(tempcardcount, card_id)
 
 func add_to_deck(card_id: String):
-	if current_deck.size() >= DECK_LIMIT:
+	var tempcount = 0
+	for card in current_deck:
+		tempcount += card.count
+	if tempcount >= DECK_LIMIT:
 		return 
-	current_deck.append(card_id)
+	for card in current_deck:
+		if card.card_id == card_id:
+			card.count += 1
+			reduce_card_count(card_id)
+			refresh_deck_ui()
+			return
+	var new_card = deckCard.new(card_id, 1)
+	current_deck.append(new_card)
+	
+	reduce_card_count(card_id)
 	refresh_deck_ui()
+	
+func add_card_cound(card_id: String):
+	collection[card_id] += 1
+	load_card_count()
+	
+func reduce_card_count(card_id: String):
+	collection[card_id] -= 1
+	load_card_count()	
 	
 func refresh_deck_ui():
 	for child in deck_list.get_children():
 		child.queue_free()
-	
-	
 	var sidecard = preload("res://deckbuilder/sidecard.tscn")
-	for card_id in current_deck:
-		var card_res = load("res://Cards/resources/%s.tres" % card_id)		
+	var tempcount = 0
+	for card in current_deck:
+		tempcount += card.count
+		var card_res = load("res://Cards/resources/%s.tres" % card.card_id)		
 		var card_ui = sidecard.instantiate()
 		card_ui.set_card(card_res)
-		card_ui.card_clicked.connect(remove_from_deck)
-		for child in deck_list.get_children():
-			if child.card_data.card_id == card_id:
-				updateCount.emit() #EMITTA BÅDE CARD_ID OCH COUNT DUMMER MÅSTE OXÅÅ HÅLA KOLL PÅ HUR MÅNGA VI HAR REDAN I DECK
-	deck_count_label.text = "Deck: %d/%d" % [current_deck.size(), DECK_LIMIT]
+		card_ui.connect("card_clicked", Callable(self,"remove_from_deck"))
+		deck_list.add_child(card_ui)
+		updateCount.emit(card.count, card.card_id) #EMITTA BÅDE CARD_ID OCH COUNT DUMMER MÅSTE OXÅÅ HÅLA KOLL PÅ HUR MÅNGA VI HAR REDAN I DECK
+	deck_count_label.text = "Deck: %d/%d" % [tempcount, DECK_LIMIT]
 	
 func remove_from_deck(card_id: String):
-	current_deck.erase(card_id)
+	print("AAAAA")
+	for card in current_deck:
+		if card.card_id == card_id:
+			collection[card_id]	+= 1
+			if card.count > 1:
+				print("AAAAAAA")
+				card.count -= 1
+				updateCount.emit(card.count, card.card_id)
+			else:
+				current_deck.erase(card)
+	add_card_cound(card_id)
 	refresh_deck_ui()

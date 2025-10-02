@@ -8,12 +8,16 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -2.0
+offset_right = -1679.0
+offset_bottom = -978.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hfpkc")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
+position = Vector2(121, 51)
 scale = Vector2(2, 2)
 texture = ExtResource("1_7mjws")
 
