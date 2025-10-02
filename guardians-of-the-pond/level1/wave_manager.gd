@@ -10,7 +10,7 @@ var spawning := false
 
 func _ready() -> void:
 	enemy_path = get_parent()
-	start_wave(current_wave)
+	#start_wave(current_wave)
 	
 func start_wave(wave_index: int) -> void:
 	if wave_index >= WaveDataLvl1.waves.size():
@@ -41,11 +41,27 @@ func spawn_wave(wave: Dictionary) -> void:
 	wave_done.emit()
 	
 	#await get_tree().create_timer(tbw).timeout
-	start_wave(current_wave)
+	#start_wave(current_wave)
+	can_start = true
+	get_child(0).text = "Next wave"
 	
 func spawn_enemy(scene: PackedScene) -> void:
 	var enemy = scene.instantiate()
 	var follower := PathFollow2D.new()
 	enemy_path.add_child.call_deferred(follower)
 	follower.add_child(enemy)
+	
+
+var can_start = true
+func _on_start_pressed() -> void:
+	if can_start:
+		start_wave(current_wave)
+		can_start = false
+		get_child(0).text = "Pause"
+	elif get_tree().paused:
+		get_tree().paused = false
+		get_child(0).text = "Pause"
+	elif !get_tree().paused:
+		get_tree().paused = true
+		get_child(0).text = "Continue"
 	

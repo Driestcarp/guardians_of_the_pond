@@ -5,7 +5,7 @@ extends Node2D
 var can_attack = true
 
 
-var gray_cirkle: Panel
+var gray_cirkle : Panel
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -59,8 +59,10 @@ func attack_enemy(enemy):
 		can_attack = true
 	
 func _on_area_2d_2_mouse_entered() -> void:
+	self.z_index = 1
 	gray_cirkle.show()
 
 
 func _on_area_2d_2_mouse_exited() -> void:
+	self.z_index = 0
 	gray_cirkle.hide()

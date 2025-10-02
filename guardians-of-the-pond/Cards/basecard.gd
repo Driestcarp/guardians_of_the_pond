@@ -47,6 +47,7 @@ func _process(delta: float) -> void:
 	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and picked_up and first_mouse_input and can_be_placed:
 		picked_up = false
+		get_parent().selected_card = null
 		if global_position.y >= 800:
 			position.y = y_pos_before_pickup
 			position.x = x_pos_before_pickup
@@ -58,10 +59,19 @@ func _process(delta: float) -> void:
 			remove.emit(self)
 		
 			
-	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_hovering and first_mouse_input:
+	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_hovering and first_mouse_input and !get_parent().selected_card:
 		picked_up = true
+		get_parent().selected_card = self
 		x_pos_before_pickup = position.x
 		y_pos_before_pickup = position.y
+		
+	if picked_up and Input.is_action_pressed("ui_cancel"):
+		picked_up = false
+		get_parent().selected_card = null
+		position.y = y_pos_before_pickup
+		position.x = x_pos_before_pickup
+		frog.hide()
+		card.show()
 	
 	if picked_up:
 		if global_position.y < 800:#position.y < player_hand.HAND_Y_POS - player_hand.position.y -100:
@@ -76,11 +86,7 @@ func _process(delta: float) -> void:
 			red_range.hide()
 		else:
 			red_range.show()
-		var mouse_pos = get_global_mouse_position()
-			
-		mouse_pos.x = mouse_pos.x - card.get_child(0).shape.extents.x
-		mouse_pos.y = mouse_pos.y - card.get_child(0).shape.extents.y
-		#global_position = mouse_pos
+		
 		global_position = get_global_mouse_position()
 		
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -91,24 +97,17 @@ func _process(delta: float) -> void:
 
 
 func _on_area_2d_mouse_entered() -> void:
-	is_hovering = true
-	self.scale += Vector2(0.1, 0.1)
-	self.z_index = 2
-	pass # Replace with function body.
+	if get_parent().selected_card == null:
+		is_hovering = true
+		self.scale += Vector2(0.1, 0.1)
+		self.z_index = 2
 
 
 func _on_area_2d_mouse_exited() -> void:
-	is_hovering = false
-	self.scale -= Vector2(0.1, 0.1)
-	self.z_index = 1
-	pass # Replace with function body.
-
-
-func _on_frog_body_entered(body: Node2D) -> void:
-	print(body)
-	#if (body == CollisionShape2D):
-		
-	
+	if is_hovering and (get_parent().selected_card == null or get_parent().selected_card == self):
+		is_hovering = false
+		self.scale -= Vector2(0.1, 0.1)
+		self.z_index = 1
 
 
 func _on_frog_area_entered(area: Area2D) -> void:

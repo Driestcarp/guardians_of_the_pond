@@ -3,6 +3,7 @@ extends Node2D
 # Total cards in hand
 const HAND_COUNT := 5
 const HAND_Y_POS := 890
+var selected_card = null
 
 var center_screen_x := 1920/2
 
