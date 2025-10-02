@@ -5,7 +5,7 @@ var sprite : AnimatedSprite2D
 func _ready() -> void:
 	sprite = get_child(0)
 	var attack_speed = (get_parent().fire_rate * 8)
-	sprite.sprite_frames.set_animation_speed("run", attack_speed)
+	#sprite.sprite_frames.set_animation_speed("run", attack_speed)
 	pass # Replace with function body.
 
 

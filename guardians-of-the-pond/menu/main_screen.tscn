@@ -23,9 +23,11 @@ texture = ExtResource("2_gg6i1")
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 0
-offset_right = 200.0
-offset_bottom = 100.0
-scale = Vector2(9.804124, 10.824561)
+offset_left = 46.0
+offset_top = 840.0
+offset_right = 246.0
+offset_bottom = 940.0
+scale = Vector2(2, 2)
 
 [node name="Label" type="Label" parent="Button"]
 layout_mode = 0
