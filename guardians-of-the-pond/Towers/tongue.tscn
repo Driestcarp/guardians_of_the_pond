@@ -1,0 +1,114 @@
+[gd_scene load_steps=12 format=3 uid="uid://cfbg3u44jd0hn"]
+
+[ext_resource type="Texture2D" uid="uid://d05npan7ix72p" path="res://assets/frog_tugnue.png" id="1_mrl43"]
+[ext_resource type="Script" uid="uid://c4vqopjbu6lmu" path="res://Towers/tongue.gd" id="1_ttv1u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qch6p"]
+atlas = ExtResource("1_mrl43")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r13ta"]
+atlas = ExtResource("1_mrl43")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sm7lv"]
+atlas = ExtResource("1_mrl43")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vjca"]
+atlas = ExtResource("1_mrl43")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5buoq"]
+atlas = ExtResource("1_mrl43")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qgy0m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qch6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r13ta")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sm7lv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qch6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r13ta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vjca")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r13ta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qch6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sm7lv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5buoq")
+}],
+"loop": false,
+"name": &"tongue",
+"speed": 16.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cewit"]
+height = 39.999992
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t05ny"]
+radius = 7.0
+height = 107.99999
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sc3er"]
+radius = 5.0
+height = 160.0
+
+[node name="tongue" type="Node2D"]
+position = Vector2(15, 0)
+rotation = 1.5708
+script = ExtResource("1_ttv1u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(2, -97)
+scale = Vector2(2, 6)
+sprite_frames = SubResource("SpriteFrames_qgy0m")
+animation = &"tongue"
+
+[node name="short" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="short"]
+position = Vector2(-2.000069, -18.999992)
+shape = SubResource("CapsuleShape2D_cewit")
+
+[node name="middle" type="Area2D" parent="."]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="middle"]
+position = Vector2(-1.000199, -54.999996)
+shape = SubResource("CapsuleShape2D_t05ny")
+
+[node name="long" type="Area2D" parent="."]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="long"]
+position = Vector2(-1.000286, -79)
+shape = SubResource("CapsuleShape2D_sc3er")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
+[connection signal="body_entered" from="short" to="." method="_on_short_body_entered"]
+[connection signal="body_entered" from="middle" to="." method="_on_middle_body_entered"]
+[connection signal="body_entered" from="long" to="." method="_on_long_body_entered"]

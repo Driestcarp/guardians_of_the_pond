@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdt32blfiysk"
-path="res://.godot/imported/Musqitoe.png-046c0b5d8599efaf3566c55a36efc57b.ctex"
+uid="uid://5qyn76rsum0k"
+path="res://.godot/imported/ligthning.png-a41ad4ec49a2d5437320c58cc33fcae1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/Musqitoe.png"
-dest_files=["res://.godot/imported/Musqitoe.png-046c0b5d8599efaf3566c55a36efc57b.ctex"]
+source_file="res://assets/sprites/ligthning.png"
+dest_files=["res://.godot/imported/ligthning.png-a41ad4ec49a2d5437320c58cc33fcae1.ctex"]
 
 [params]
 

@@ -1,8 +1,8 @@
 extends CharacterBody2D
 @export var speed = 150
+@export var damage_amount = 1
 @export var max_hp: int = 2
 var hp: int
-var damage_amount = 1
 
 #Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,17 +19,11 @@ func take_damage(amount: int) -> void:
 		flash_hurt()
 
 func flash_hurt() -> void:
-	var sprite = get_child(1)
-	var current_frame = sprite.frame
-	sprite.play("taking_damage")
-	sprite.frame = current_frame   # keep same frame index
-
-	# After 0.2s, switch back
+	modulate.g = 0
+	modulate.b = 0
 	await get_tree().create_timer(0.2).timeout
-	if hp > 0 and sprite.is_inside_tree():
-		var f = sprite.frame
-		sprite.play("default")
-		sprite.frame = f   # sync frame back
+	modulate.g = 1
+	modulate.b = 1
 		
 func die():
 	queue_free()

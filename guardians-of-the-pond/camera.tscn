@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://cr2s1imoyq7cj"]
-
-[ext_resource type="PackedScene" uid="uid://ctng6luvm4n2x" path="res://map1.tscn" id="1_u5kg4"]
-
-[node name="Node2D" type="Node2D"]
-
-[node name="Camera2D" type="Camera2D" parent="."]
-
-[node name="Node2D" parent="." instance=ExtResource("1_u5kg4")]

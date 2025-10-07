@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 			position.y = y_pos_before_pickup
 			position.x = x_pos_before_pickup
 		else:
-			var tower_scene = load("res://tower.tscn")
+			var tower_scene = load("res://Towers/basic_frog.tscn")
 			var tower_instance = tower_scene.instantiate()
 			tower_instance.position = get_global_mouse_position()
 			get_parent().get_parent().get_child(4).add_child(tower_instance)

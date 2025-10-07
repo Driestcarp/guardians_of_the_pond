@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://cfmrk7gfatdxl"]
+
+[ext_resource type="Script" uid="uid://dq8meepg8g5su" path="res://Enemies/code/mosquito.gd" id="1_qm1rp"]
+[ext_resource type="Texture2D" uid="uid://cdt32blfiysk" path="res://assets/sprites/Mosquito.png" id="2_qm1rp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ue5ts"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmuwn"]
+atlas = ExtResource("2_qm1rp")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_imggv"]
+atlas = ExtResource("2_qm1rp")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdeno"]
+atlas = ExtResource("2_qm1rp")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vntoo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmuwn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_imggv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdeno")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Fluga" type="CharacterBody2D"]
+modulate = Color(1, 0.6, 0.6, 1)
+rotation = -1.5708
+script = ExtResource("1_qm1rp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ue5ts")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 3
+texture_repeat = 1
+position = Vector2(0.25001168, 1.4999967)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_vntoo")
+autoplay = "default"
+frame_progress = 0.06368189

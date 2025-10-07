@@ -47,9 +47,14 @@ func _on_card_removal(card):
 	
 func refresh_hand():
 	var basecard = preload("res://Cards/basecard.tscn")
+	var spellcard = preload("res://Cards/base_spell_card.tscn")
 	for i in range(HAND_COUNT):
-		if player_hand.size() != 5:
-			var new_card = basecard.instantiate()
+		if player_hand.size() != 5: 
+			var new_card
+			if randi_range(0,5) == 5:
+				new_card = spellcard.instantiate()
+			else:
+				new_card = basecard.instantiate()
 			new_card.connect("remove", Callable(self, "_on_card_removal"))
 			card_width = new_card.get_child(0).get_child(0).shape.get_rect().size.x
 			add_child(new_card)
