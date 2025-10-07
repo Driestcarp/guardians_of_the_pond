@@ -1,10 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://hmfpv3ud0ay6"]
 
-[ext_resource type="Script" path="res://Cards/card_ui.gd" id="1_e4bcd"]
+[ext_resource type="Script" uid="uid://dcj83ij8bq50a" path="res://Cards/card_ui.gd" id="1_e4bcd"]
 [ext_resource type="Texture2D" uid="uid://d13qw8byrd6ij" path="res://assets/sprites/card.png" id="2_1lpmf"]
 
 [node name="CardUi" type="Control"]
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(300, 200)
 layout_mode = 3
 anchors_preset = 0
 offset_left = -49.0

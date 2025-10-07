@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://bshh3jckycpf8"]
+[gd_scene load_steps=6 format=3 uid="uid://bshh3jckycpf8"]
 
 [ext_resource type="Script" uid="uid://226kr4vvwufn" path="res://menu/main_screen.gd" id="1_tlfgv"]
 [ext_resource type="Texture2D" uid="uid://wlyd3sl0mhd5" path="res://assets/main_screen.png" id="2_gg6i1"]
@@ -6,6 +6,9 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_tlfgv"]
 font_size = 74
+
+[sub_resource type="LabelSettings" id="LabelSettings_gg6i1"]
+font_size = 33
 
 [node name="main_screen" type="Control"]
 layout_mode = 3
@@ -49,6 +52,21 @@ pivot_offset = Vector2(128, 128)
 texture_normal = ExtResource("3_tlfgv")
 stretch_mode = 0
 
+[node name="Deckbuilder" type="Button" parent="."]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 670.0
+offset_right = 237.0
+offset_bottom = 776.0
+
+[node name="Label" type="Label" parent="Deckbuilder"]
+layout_mode = 0
+offset_right = 147.0
+offset_bottom = 99.0
+text = "DeckBuilder"
+label_settings = SubResource("LabelSettings_gg6i1")
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="button_down" from="TextureButton" to="." method="_on_texture_button_button_down"]
 [connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
+[connection signal="pressed" from="Deckbuilder" to="." method="_on_deckbuilder_pressed"]

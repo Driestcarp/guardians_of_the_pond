@@ -3,16 +3,21 @@
 [ext_resource type="Script" uid="uid://bbbo3ke6qojbu" path="res://deckbuilder/card_holder.gd" id="1_l4mcx"]
 [ext_resource type="PackedScene" uid="uid://hmfpv3ud0ay6" path="res://Cards/card_ui.tscn" id="2_yxysp"]
 
-[node name="CardHolder" type="Node2D"]
+[node name="CardHolder" type="Control"]
+custom_minimum_size = Vector2(110, 150)
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_l4mcx")
 
 [node name="CardUi" parent="." instance=ExtResource("2_yxysp")]
+layout_mode = 0
 offset_left = 5.0
 offset_top = 13.0
 offset_right = 105.0
 offset_bottom = 128.0
 
 [node name="CardCountLabel" type="Label" parent="."]
+layout_mode = 0
 offset_left = 35.0
 offset_top = 137.0
 offset_right = 75.0

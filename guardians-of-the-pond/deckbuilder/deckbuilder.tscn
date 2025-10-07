@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bubxpp0nt6oqf"]
 
 [ext_resource type="Script" uid="uid://b8df1bmjspotp" path="res://deckbuilder/deckbuilder.gd" id="1_3gmxt"]
-[ext_resource type="Texture2D" uid="uid://btwc6ylps4mm3" path="res://assets/sprites/buttons/Start button.png" id="2_l5ffb"]
+[ext_resource type="Texture2D" uid="uid://wuf603yvbu7l" path="res://assets/sprites/buttons/Savebutton.png" id="2_l5ffb"]
 
 [node name="Deckbuilder" type="Control"]
 custom_minimum_size = Vector2(1920, 1080)
@@ -44,5 +44,13 @@ offset_right = 959.0
 offset_bottom = 1074.0
 texture_normal = ExtResource("2_l5ffb")
 
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 990.0
+offset_top = 1022.0
+offset_right = 1098.0
+offset_bottom = 1068.0
+
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

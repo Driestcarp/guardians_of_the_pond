@@ -1,0 +1,167 @@
+[gd_scene load_steps=18 format=3 uid="uid://mvabtuq6iji4"]
+
+[ext_resource type="Script" uid="uid://d4ll1eqq0s3xs" path="res://Cards/knight_card.gd" id="1_boybn"]
+[ext_resource type="Texture2D" uid="uid://d13qw8byrd6ij" path="res://assets/sprites/card.png" id="2_n2u7j"]
+[ext_resource type="Texture2D" uid="uid://dknjeplf78eiq" path="res://assets/sprites/knightfrog.png" id="3_db8jp"]
+[ext_resource type="Texture2D" uid="uid://cu788pqwdayc8" path="res://assets/sprites/sword_frog_bigger_top.png" id="4_boybn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_01ssa"]
+size = Vector2(189, 257)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm14r"]
+atlas = ExtResource("3_db8jp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fjpi"]
+atlas = ExtResource("3_db8jp")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwer1"]
+atlas = ExtResource("3_db8jp")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqesm"]
+atlas = ExtResource("3_db8jp")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmyti"]
+atlas = ExtResource("3_db8jp")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wg53t"]
+animations = [{
+"frames": [{
+"duration": 120.0,
+"texture": SubResource("AtlasTexture_rm14r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fjpi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwer1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqesm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmyti")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 10.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3dts0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mvkty"]
+radius = 24.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2u7j"]
+atlas = ExtResource("4_boybn")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_db8jp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2u7j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3a8n"]
+bg_color = Color(0.14, 0.14, 0.14, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mlmin"]
+bg_color = Color(0.86194557, 0.06849429, 0, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[node name="Basecard" type="Node2D"]
+script = ExtResource("1_boybn")
+
+[node name="card" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="card"]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_01ssa")
+
+[node name="Sprite2D" type="Sprite2D" parent="card/CollisionShape2D"]
+texture_filter = 1
+position = Vector2(0.5, 0.5)
+scale = Vector2(2, 2)
+texture = ExtResource("2_n2u7j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="card/CollisionShape2D"]
+texture_filter = 1
+position = Vector2(11.5, -84.50001)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_wg53t")
+animation = &"new_animation"
+autoplay = "new_animation"
+
+[node name="Label" type="Label" parent="card"]
+texture_filter = 1
+offset_left = -65.99997
+offset_top = -7.0000076
+offset_right = 72.0
+offset_bottom = 67.99999
+text = "The Slashing Frog, Went thorugh frog knight school"
+label_settings = SubResource("LabelSettings_3dts0")
+autowrap_mode = 3
+
+[node name="frog" type="Area2D" parent="."]
+visible = false
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="frog"]
+shape = SubResource("CircleShape2D_mvkty")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="frog/CollisionShape2D3"]
+texture_filter = 1
+position = Vector2(3, -41)
+sprite_frames = SubResource("SpriteFrames_db8jp")
+
+[node name="gray" type="Panel" parent="frog"]
+modulate = Color(1, 1, 1, 0.3529412)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -95.0
+offset_right = 95.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k3a8n")
+
+[node name="red" type="Panel" parent="frog"]
+modulate = Color(1, 1, 1, 0.3529412)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -95.0
+offset_right = 95.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mlmin")
+
+[connection signal="mouse_entered" from="card" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="card" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="area_entered" from="frog" to="." method="_on_frog_area_entered"]
+[connection signal="area_exited" from="frog" to="." method="_on_frog_area_exited"]

@@ -8,8 +8,10 @@ signal updateCount(count: int, card_id: String)
 signal updateCardCount(count: int, card_id: String)
 
 var collection: Dictionary = {
-	"Frog": 30
+	"Frog": 30,
+	"Knight": 5
 }
+
 var current_deck: Array[deckCard] = []
 var DECK_LIMIT = 30
 
@@ -41,6 +43,8 @@ func load_card_count():
 		updateCardCount.emit(tempcardcount, card_id)
 
 func add_to_deck(card_id: String):
+	if !collection[card_id] > 0:
+		return
 	var tempcount = 0
 	for card in current_deck:
 		tempcount += card.count
@@ -102,3 +106,7 @@ func _on_texture_button_pressed() -> void:
 			"count": card.count
 		})
 	DeckManager.save_deck("one", deck_to_save)
+
+
+func _on_back_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://menu/main_screen.tscn")
