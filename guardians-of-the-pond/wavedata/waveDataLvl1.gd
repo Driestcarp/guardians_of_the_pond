@@ -3,7 +3,7 @@ extends Node
 var waves := [
 	{
 		"enemies": [
-			{"type": "res://Enemies/fly.tscn", "count": 5, "spawn_rate": 1.0},
+			{"type": "res://Enemies/fly.tscn", "count": 10, "spawn_rate": 10000.0},
 		]
 	},
 	{

@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=4 uid="uid://cu5prug720pb4"]
+[gd_scene load_steps=12 format=4 uid="uid://cu5prug720pb4"]
 
 [ext_resource type="Script" uid="uid://046u2igqyrxo" path="res://level1/level1.gd" id="1_h8caf"]
 [ext_resource type="Texture2D" uid="uid://q6cjnjedldtk" path="res://assets/grass_tileset_64x64.png" id="2_wa0gs"]
 [ext_resource type="PackedScene" uid="uid://b2tw8hh58e53a" path="res://level1/wave_manager.tscn" id="3_3eoiw"]
 [ext_resource type="PackedScene" uid="uid://cvbpgtdlrqvxp" path="res://menu_test.tscn" id="5_dvyrq"]
+[ext_resource type="PackedScene" uid="uid://cy16i2ow2rt1t" path="res://Towers/sword_frog.tscn" id="7_27rla"]
 [ext_resource type="PackedScene" uid="uid://ctbe15pfn81ur" path="res://Cards/playerHand.tscn" id="7_b3yy5"]
 [ext_resource type="PackedScene" uid="uid://exy8yrhj3at0" path="res://common/displayboard.tscn" id="8_27rla"]
 
@@ -218,6 +219,9 @@ position = Vector2(71, 950.00006)
 scale = Vector2(0.602518, 0.606222)
 
 [node name="Towers" type="Node2D" parent="."]
+
+[node name="SwordFrog" parent="Towers" instance=ExtResource("7_27rla")]
+position = Vector2(667, 142)
 
 [node name="Control" parent="." instance=ExtResource("5_dvyrq")]
 z_index = 4

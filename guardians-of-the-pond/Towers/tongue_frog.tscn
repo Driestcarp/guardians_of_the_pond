@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://cnmfob25rulwi"]
 
-[ext_resource type="Script" uid="uid://iu5o2pq677lu" path="res://Towers/basic_frog.gd" id="1_adb7g"]
+[ext_resource type="Script" uid="uid://iu5o2pq677lu" path="res://Towers/code/tongue_frog.gd" id="1_adb7g"]
 [ext_resource type="Texture2D" uid="uid://c5vsltshre6ow" path="res://assets/frogtop.png" id="2_iyb54"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x5prk"]

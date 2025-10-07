@@ -36,7 +36,6 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_tdwkb")
 
 [node name="Label" type="Label" parent="card/CollisionShape2D/Sprite2D"]
-texture_filter = 1
 offset_left = -39.0
 offset_top = -8.0
 offset_right = 39.5

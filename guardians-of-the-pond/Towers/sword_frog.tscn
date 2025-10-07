@@ -1,0 +1,111 @@
+[gd_scene load_steps=11 format=3 uid="uid://cy16i2ow2rt1t"]
+
+[ext_resource type="Script" uid="uid://coe18edysrqe" path="res://Towers/code/sword_frog.gd" id="1_ylsny"]
+[ext_resource type="Texture2D" uid="uid://cu788pqwdayc8" path="res://assets/sprites/sword_frog_bigger_top.png" id="2_ylsny"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5pfy4"]
+radius = 24.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flp65"]
+atlas = ExtResource("2_ylsny")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pfy4"]
+atlas = ExtResource("2_ylsny")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t46yc"]
+atlas = ExtResource("2_ylsny")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbupe"]
+atlas = ExtResource("2_ylsny")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eppym"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flp65")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pfy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t46yc")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbupe")
+}],
+"loop": false,
+"name": &"default",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pfy4")
+}],
+"loop": true,
+"name": &"development",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t46yc"]
+bg_color = Color(0.14, 0.14, 0.14, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ylsny"]
+radius = 63.0
+height = 148.0
+
+[node name="SwordFrog" type="Node2D"]
+script = ExtResource("1_ylsny")
+
+[node name="Area2D" type="Area2D" parent="."]
+process_mode = 3
+z_index = 1
+collision_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_5pfy4")
+
+[node name="Node2D" type="AnimatedSprite2D" parent="Area2D/CollisionShape2D"]
+texture_filter = 1
+position = Vector2(41, 1)
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_eppym")
+animation = &"development"
+autoplay = "default"
+
+[node name="range_cirkle" type="Node2D" parent="."]
+process_mode = 3
+
+[node name="gray" type="Panel" parent="range_cirkle"]
+modulate = Color(1, 1, 1, 0.3529412)
+offset_left = -95.0
+offset_top = -95.0
+offset_right = 95.0
+offset_bottom = 95.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t46yc")
+metadata/_edit_use_anchors_ = true
+
+[node name="Sword Area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword Area"]
+position = Vector2(27, 6)
+shape = SubResource("CapsuleShape2D_ylsny")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="animation_finished" from="Area2D/CollisionShape2D/Node2D" to="." method="_on_node_2d_animation_finished"]
+[connection signal="body_entered" from="Sword Area" to="." method="_on_sword_area_body_entered"]

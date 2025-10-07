@@ -35,7 +35,6 @@ animations = [{
 }]
 
 [node name="Fluga" type="CharacterBody2D"]
-modulate = Color(1, 0.6, 0.6, 1)
 rotation = -1.5708
 script = ExtResource("1_qm1rp")
 
