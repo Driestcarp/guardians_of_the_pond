@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3 uid="uid://ci28tmaw5gfob"]
+
+[ext_resource type="Script" uid="uid://ma0fsirylu71" path="res://Cards/card_data.gd" id="1_o46w1"]
+
+[resource]
+script = ExtResource("1_o46w1")
+card_id = "Frog"
+card_name = "Frog"
+attack = 1
+description = "This frog licks enemies to death"
+metadata/_custom_type_script = "uid://ma0fsirylu71"

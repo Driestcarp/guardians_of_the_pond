@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3 uid="uid://bubxpp0nt6oqf"]
+
+[ext_resource type="Script" uid="uid://b8df1bmjspotp" path="res://deckbuilder/deckbuilder.gd" id="1_3gmxt"]
+[ext_resource type="Texture2D" uid="uid://btwc6ylps4mm3" path="res://assets/sprites/buttons/Start button.png" id="2_l5ffb"]
+
+[node name="Deckbuilder" type="Control"]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3gmxt")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="CollectionPanel" type="ScrollContainer" parent="HSplitContainer"]
+clip_contents = false
+custom_minimum_size = Vector2(960, 0)
+layout_mode = 2
+
+[node name="CollectionGrid" type="GridContainer" parent="HSplitContainer/CollectionPanel"]
+custom_minimum_size = Vector2(960, 1080)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+
+[node name="DeckPanel" type="VBoxContainer" parent="HSplitContainer"]
+layout_mode = 2
+
+[node name="DeckCountLabel" type="Label" parent="HSplitContainer/DeckPanel"]
+layout_mode = 2
+
+[node name="DeckList" type="VBoxContainer" parent="HSplitContainer/DeckPanel"]
+custom_minimum_size = Vector2(0, 1000)
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 895.0
+offset_top = 1010.0
+offset_right = 959.0
+offset_bottom = 1074.0
+texture_normal = ExtResource("2_l5ffb")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
