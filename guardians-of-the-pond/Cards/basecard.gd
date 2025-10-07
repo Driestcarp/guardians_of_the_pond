@@ -24,6 +24,7 @@ signal remove(card: Node2D)
 
 
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	path = get_parent().get_parent().get_child(2)
@@ -47,7 +48,7 @@ func _process(delta: float) -> void:
 	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and picked_up and first_mouse_input and can_be_placed:
 		picked_up = false
-		get_parent().selected_card = null
+		player_hand.selected_card = null
 		if global_position.y >= 800:
 			position.y = y_pos_before_pickup
 			position.x = x_pos_before_pickup
@@ -55,19 +56,19 @@ func _process(delta: float) -> void:
 			var tower_scene = load("res://tower.tscn")
 			var tower_instance = tower_scene.instantiate()
 			tower_instance.position = get_global_mouse_position()
-			get_parent().get_parent().get_child(4).add_child(tower_instance)
+			player_hand.get_parent().get_child(4).add_child(tower_instance)
 			remove.emit(self)
 		
 			
-	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_hovering and first_mouse_input and !get_parent().selected_card:
+	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_hovering and first_mouse_input and !player_hand.selected_card:
 		picked_up = true
-		get_parent().selected_card = self
+		player_hand.selected_card = self
 		x_pos_before_pickup = position.x
 		y_pos_before_pickup = position.y
 		
 	if picked_up and Input.is_action_pressed("ui_cancel"):
 		picked_up = false
-		get_parent().selected_card = null
+		player_hand.selected_card = null
 		position.y = y_pos_before_pickup
 		position.x = x_pos_before_pickup
 		frog.hide()
@@ -97,14 +98,14 @@ func _process(delta: float) -> void:
 
 
 func _on_area_2d_mouse_entered() -> void:
-	if get_parent().selected_card == null:
+	if player_hand.selected_card == null:
 		is_hovering = true
 		self.scale += Vector2(0.1, 0.1)
 		self.z_index = 2
 
 
 func _on_area_2d_mouse_exited() -> void:
-	if is_hovering and (get_parent().selected_card == null or get_parent().selected_card == self):
+	if is_hovering and (player_hand.selected_card == null or player_hand.selected_card == self):
 		is_hovering = false
 		self.scale -= Vector2(0.1, 0.1)
 		self.z_index = 1

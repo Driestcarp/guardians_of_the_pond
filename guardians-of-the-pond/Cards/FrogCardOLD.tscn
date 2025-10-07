@@ -1,26 +1,26 @@
 [gd_scene load_steps=9 format=3 uid="uid://d4d7ppn0r8hny"]
 
-[ext_resource type="PackedScene" uid="uid://bdqmuicnvlyr" path="res://Cards/basecard.tscn" id="1_34b81"]
-[ext_resource type="Texture2D" uid="uid://b0fsp27574mea" path="res://assets/sprites/Frog.png" id="2_q04kg"]
+[ext_resource type="PackedScene" uid="uid://bdqmuicnvlyr" path="res://Cards/basecard.tscn" id="1_3xhu8"]
+[ext_resource type="Texture2D" uid="uid://b0fsp27574mea" path="res://assets/sprites/Frog.png" id="2_7l8fs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_55wcq"]
-atlas = ExtResource("2_q04kg")
+atlas = ExtResource("2_7l8fs")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l604y"]
-atlas = ExtResource("2_q04kg")
+atlas = ExtResource("2_7l8fs")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y0sjd"]
-atlas = ExtResource("2_q04kg")
+atlas = ExtResource("2_7l8fs")
 region = Rect2(64, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3h0do"]
-atlas = ExtResource("2_q04kg")
+atlas = ExtResource("2_7l8fs")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xph6d"]
-atlas = ExtResource("2_q04kg")
+atlas = ExtResource("2_7l8fs")
 region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3qacx"]
@@ -48,7 +48,7 @@ animations = [{
 
 [node name="BaseFrogCard" type="Node2D"]
 
-[node name="Basecard" parent="." instance=ExtResource("1_34b81")]
+[node name="Basecard" parent="." instance=ExtResource("1_3xhu8")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1

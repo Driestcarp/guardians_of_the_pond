@@ -6,11 +6,18 @@ const HAND_Y_POS := 890
 var selected_card = null
 
 var center_screen_x := 1920/2
-
+var current_deck = []
 var player_hand = []
 var card_width
 
+var basecard = preload("res://Cards/basecard.tscn")
+
 func _ready() -> void:
+	var tempdeck = DeckManager.get_deck("one")
+	for card in tempdeck:
+		for i in card["count"]:
+			current_deck.append(card["id"])
+	
 	refresh_hand()
 	var wavemanager = get_parent().get_node("level_path").get_node("WaveManager2")
 	
@@ -46,14 +53,20 @@ func _on_card_removal(card):
 	update_hand_position()
 	
 func refresh_hand():
-	var basecard = preload("res://Cards/basecard.tscn")
-	for i in range(HAND_COUNT):
+	for i in range(HAND_COUNT): 
 		if player_hand.size() != 5:
-			var new_card = basecard.instantiate()
-			new_card.connect("remove", Callable(self, "_on_card_removal"))
-			card_width = new_card.get_child(0).get_child(0).shape.get_rect().size.x
-			add_child(new_card)
-			add_card_to_hand(new_card)
+			if not current_deck.is_empty(): 
+				var random_index = (randi() & current_deck.size()) -1
+				var random_card = current_deck[random_index]
+				current_deck.remove_at(random_index)
+				var path = "res://Cards/%sCard.trcn" % random_card
+				print(path)
+				var card_scene = load("res://Cards/%sCard.tscn" % random_card)
+				var new_card = card_scene.instantiate()
+				new_card.connect("remove", Callable(self, "_on_card_removal"))
+				card_width = new_card.get_child(0).get_child(0).shape.get_rect().size.x
+				add_child(new_card)
+				add_card_to_hand(new_card)
 	
 func _on_wave_done():
 	refresh_hand()

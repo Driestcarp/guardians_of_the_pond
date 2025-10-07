@@ -1,0 +1,152 @@
+[gd_scene load_steps=16 format=3 uid="uid://c4uxrg4ptveov"]
+
+[ext_resource type="Script" uid="uid://dc2q6eqmnk5wh" path="res://Cards/basecard.gd" id="1_8b5ip"]
+[ext_resource type="Texture2D" uid="uid://d13qw8byrd6ij" path="res://assets/sprites/card.png" id="2_08v2g"]
+[ext_resource type="Texture2D" uid="uid://b0fsp27574mea" path="res://assets/sprites/Frog.png" id="2_rxsk1"]
+[ext_resource type="Texture2D" uid="uid://c5vsltshre6ow" path="res://assets/frogtop.png" id="4_8r8nf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_01ssa"]
+size = Vector2(189, 257)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55wcq"]
+atlas = ExtResource("2_rxsk1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l604y"]
+atlas = ExtResource("2_rxsk1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0sjd"]
+atlas = ExtResource("2_rxsk1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3h0do"]
+atlas = ExtResource("2_rxsk1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xph6d"]
+atlas = ExtResource("2_rxsk1")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wg53t"]
+animations = [{
+"frames": [{
+"duration": 100.0,
+"texture": SubResource("AtlasTexture_55wcq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l604y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0sjd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3h0do")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xph6d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3dts0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mvkty"]
+radius = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3a8n"]
+bg_color = Color(0.14, 0.14, 0.14, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mlmin"]
+bg_color = Color(0.86194557, 0.06849429, 0, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[node name="Basecard" type="Node2D"]
+script = ExtResource("1_8b5ip")
+
+[node name="card" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="card"]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_01ssa")
+
+[node name="Sprite2D" type="Sprite2D" parent="card/CollisionShape2D"]
+texture_filter = 1
+position = Vector2(0.5, 0.5)
+scale = Vector2(2, 2)
+texture = ExtResource("2_08v2g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="card/CollisionShape2D"]
+texture_filter = 1
+position = Vector2(11.5, -84.50001)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_wg53t")
+autoplay = "default"
+
+[node name="Label" type="Label" parent="card"]
+texture_filter = 1
+offset_left = -65.99997
+offset_top = -7.0000076
+offset_right = 72.0
+offset_bottom = 67.99999
+text = "This frog licks stuff to death. Yum"
+label_settings = SubResource("LabelSettings_3dts0")
+autowrap_mode = 3
+
+[node name="frog" type="Area2D" parent="."]
+visible = false
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="frog"]
+shape = SubResource("CircleShape2D_mvkty")
+
+[node name="Node2D" type="Sprite2D" parent="frog/CollisionShape2D3"]
+position = Vector2(-3, 3)
+rotation = 1.5708
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_8r8nf")
+
+[node name="gray" type="Panel" parent="frog"]
+modulate = Color(1, 1, 1, 0.3529412)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k3a8n")
+
+[node name="red" type="Panel" parent="frog"]
+modulate = Color(1, 1, 1, 0.3529412)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mlmin")
+
+[connection signal="mouse_entered" from="card" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="card" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="area_entered" from="frog" to="." method="_on_frog_area_entered"]
+[connection signal="area_exited" from="frog" to="." method="_on_frog_area_exited"]

@@ -82,15 +82,23 @@ func refresh_deck_ui():
 	deck_count_label.text = "Deck: %d/%d" % [tempcount, DECK_LIMIT]
 	
 func remove_from_deck(card_id: String):
-	print("AAAAA")
 	for card in current_deck:
 		if card.card_id == card_id:
-			collection[card_id]	+= 1
 			if card.count > 1:
-				print("AAAAAAA")
 				card.count -= 1
 				updateCount.emit(card.count, card.card_id)
 			else:
 				current_deck.erase(card)
+			break
 	add_card_cound(card_id)
 	refresh_deck_ui()
+
+
+func _on_texture_button_pressed() -> void:
+	var deck_to_save = []
+	for card in current_deck:
+		deck_to_save.append({
+			"id": card.card_id,
+			"count": card.count
+		})
+	DeckManager.save_deck("one", deck_to_save)
