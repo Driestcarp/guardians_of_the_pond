@@ -8,16 +8,7 @@ var waves := [
 	},
 	{
 		"enemies": [
-			{"type": "res://Enemies/fly.tscn", "count": 1, "spawn_rate": 2},
-			{"type": "res://Enemies/mosquito.tscn", "count": 1, "spawn_rate": 2},
-			{"type": "res://Enemies/fly.tscn", "count": 1, "spawn_rate": 2},
-			{"type": "res://Enemies/mosquito.tscn", "count": 1, "spawn_rate": 2},
-			{"type": "res://Enemies/fly.tscn", "count": 1, "spawn_rate": 2},
-			{"type": "res://Enemies/mosquito.tscn", "count": 1, "spawn_rate": 2},
-			{"type": "res://Enemies/fly.tscn", "count": 1, "spawn_rate": 2},
-			{"type": "res://Enemies/mosquito.tscn", "count": 1, "spawn_rate": 2},
-			{"type": "res://Enemies/fly.tscn", "count": 1, "spawn_rate": 2},
-			{"type": "res://Enemies/mosquito.tscn", "count": 1, "spawn_rate": 2},
+			{"type": "res://Enemies/cockroach.tscn", "count": 2, "spawn_rate": 0.1},
 			{"type": "res://Enemies/fly.tscn", "count": 1, "spawn_rate": 2},
 			{"type": "res://Enemies/mosquito.tscn", "count": 1, "spawn_rate": 2},
 			{"type": "res://Enemies/fly.tscn", "count": 1, "spawn_rate": 2},
@@ -32,7 +23,7 @@ var waves := [
 	},
 	{
 		"enemies": [
-			{"type": "res://Enemies/fly.tscn", "count": 20, "spawn_rate": 3}
+			{"type": "res://Enemies/cockroach.tscn", "count": 20, "spawn_rate": 1}
 		]
 	},
 	{

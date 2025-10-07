@@ -34,7 +34,7 @@ animations = [{
 "speed": 30.0
 }]
 
-[node name="Fluga" type="CharacterBody2D"]
+[node name="Mosquito" type="CharacterBody2D"]
 rotation = -1.5708
 script = ExtResource("1_qm1rp")
 
