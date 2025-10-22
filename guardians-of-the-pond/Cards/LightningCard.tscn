@@ -1,8 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://bpq5g5c864vaf"]
+[gd_scene load_steps=8 format=3 uid="uid://b5qmkd5r2asi6"]
 
-[ext_resource type="Script" uid="uid://w7l7ulglwykm" path="res://Cards/base_spell_card.gd" id="1_xkbod"]
-[ext_resource type="Texture2D" uid="uid://cw052bdxm6j5f" path="res://assets/sprites/spell_card.png" id="2_tdwkb"]
-[ext_resource type="Texture2D" uid="uid://5qyn76rsum0k" path="res://assets/sprites/ligthning.png" id="3_tdwkb"]
+[ext_resource type="Script" uid="uid://w7l7ulglwykm" path="res://Cards/LightningCard.gd" id="1_1ayq2"]
+[ext_resource type="Texture2D" uid="uid://cw052bdxm6j5f" path="res://assets/sprites/spell_card.png" id="2_hege4"]
+[ext_resource type="Texture2D" uid="uid://5qyn76rsum0k" path="res://assets/sprites/ligthning.png" id="3_wjv4b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_01ssa"]
 size = Vector2(189, 257)
@@ -21,7 +21,7 @@ corner_radius_bottom_right = 200
 corner_radius_bottom_left = 200
 
 [node name="Base_spell_card" type="Node2D"]
-script = ExtResource("1_xkbod")
+script = ExtResource("1_1ayq2")
 
 [node name="card" type="Area2D" parent="."]
 
@@ -33,7 +33,7 @@ shape = SubResource("RectangleShape2D_01ssa")
 texture_filter = 1
 position = Vector2(0.5, 0.5)
 scale = Vector2(2, 2)
-texture = ExtResource("2_tdwkb")
+texture = ExtResource("2_hege4")
 
 [node name="Label" type="Label" parent="card/CollisionShape2D/Sprite2D"]
 offset_left = -39.0
@@ -55,7 +55,7 @@ shape = SubResource("CircleShape2D_mvkty")
 [node name="Sprite2D" type="Sprite2D" parent="damage area/CollisionShape2D3"]
 texture_filter = 1
 scale = Vector2(5, 5)
-texture = ExtResource("3_tdwkb")
+texture = ExtResource("3_wjv4b")
 
 [node name="gray" type="Panel" parent="damage area"]
 modulate = Color(1, 1, 1, 0.3529412)

@@ -9,7 +9,8 @@ signal updateCardCount(count: int, card_id: String)
 
 var collection: Dictionary = {
 	"Frog": 30,
-	"Knight": 5
+	"Knight": 5,
+	"Lightning": 5
 }
 
 var current_deck: Array[deckCard] = []
