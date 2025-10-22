@@ -1,11 +1,22 @@
 extends Node2D
 
 
+var coins := 100
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$coinLabel.text = "Coins " + str(coins)
+	var playerhand = $"../PlayerHand"
+	playerhand.connect("boughtCard", Callable(self, "_on_UpdateCoins"))
+	
+	var wavemanager = $"../level_path/WaveManager2";
+	wavemanager.connect("UpdateCoins", Callable(self, "_on_UpdateCoins"))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func _on_UpdateCoins(amount: int):
+	coins += amount
+	$coinLabel.text = "Coins " + str(coins)

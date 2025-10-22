@@ -4,8 +4,12 @@ var damage_area : Area2D
 var card : Area2D
 var player_hand : Node2D
 
+const cost := 20
+
 var is_hovering = false
 var picked_up = false
+
+var is_to_expensive = true
 
 var can_be_placed = true
 var can_be_placed_frogs = true
@@ -16,7 +20,8 @@ var y_pos_before_pickup
 
 var first_mouse_input = true
 
-signal remove(card: Node2D)
+signal remove(card: Node2D, cost: int)
+
 
 var flies_in_area: Array
 
@@ -40,11 +45,11 @@ func _process(delta: float) -> void:
 		else:
 			for fly in flies_in_area:
 				fly.take_damage(5)
-			remove.emit(self)
+			remove.emit(self, cost)
 			queue_free()
 		
 			
-	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_hovering and first_mouse_input :#and !get_parent().selected_card:
+	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_hovering and first_mouse_input and !is_to_expensive:#and !get_parent().selected_card:
 		picked_up = true
 		get_parent().selected_card = self
 		x_pos_before_pickup = position.x

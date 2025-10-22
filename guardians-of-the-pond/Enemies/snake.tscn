@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://c2bw5yp4y3p57"]
+[gd_scene load_steps=9 format=3 uid="uid://cgo5igqeygcad"]
 
 [ext_resource type="Texture2D" uid="uid://xvt0wselkxng" path="res://assets/sprites/snake.png" id="1_csum8"]
 [ext_resource type="Script" uid="uid://d1gxghvchmwee" path="res://Enemies/code/snake.gd" id="1_yqn3h"]

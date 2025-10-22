@@ -12,6 +12,10 @@ var card_width
 
 var basecard = preload("res://Cards/basecard.tscn")
 
+var coinCount
+
+signal boughtCard(cost: int)
+
 func _ready() -> void:
 	var tempdeck = DeckManager.get_deck("one")
 	for card in tempdeck:
@@ -20,9 +24,13 @@ func _ready() -> void:
 	
 	refresh_hand()
 	var wavemanager = get_parent().get_node("level_path").get_node("WaveManager2")
+	coinCount = $"../Coincount"
 	
 	wavemanager.connect("wave_done", Callable(self, "_on_wave_done"))
-
+	wavemanager.connect("UpdateCoins", Callable(self, "_on_Coin_Update"))
+	
+	_on_Coin_Update()
+	
 func _process(delta: float) -> void:
 	pass
 			
@@ -47,7 +55,8 @@ func animate_card_to_pos(card, new_pos):
 	var tween = get_tree().create_tween()
 	tween.tween_property(card, "position", new_pos, 0.2)
 
-func _on_card_removal(card):	
+func _on_card_removal(card, cost):
+	boughtCard.emit(-cost)
 	player_hand.erase(card)
 	card.queue_free()
 	update_hand_position()
@@ -70,4 +79,11 @@ func refresh_hand():
 	
 func _on_wave_done():
 	refresh_hand()
-	pass
+	_on_Coin_Update()
+	
+func _on_Coin_Update():
+	for card in player_hand:
+		if card.cost <= coinCount.coins:
+			card.is_to_expensive = false
+		else:
+			card.is_to_expensive = true

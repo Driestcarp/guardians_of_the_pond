@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://hxwggfw3vs6r"]
+[gd_scene load_steps=9 format=3 uid="uid://bpr7yu8jrtdnr"]
 
 [ext_resource type="Script" uid="uid://c262gu3dddaes" path="res://Enemies/code/silverfish.gd" id="1_rsiav"]
 [ext_resource type="Texture2D" uid="uid://de2osbcmqwpkg" path="res://assets/sprites/silverfish.png" id="2_rsiav"]

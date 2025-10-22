@@ -4,6 +4,8 @@ extends CharacterBody2D
 var hp: int
 var damage_amount = 1
 
+signal death()
+
 #Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	get_parent().progress_ratio = 0.0
@@ -39,6 +41,7 @@ func flash_hurt() -> void:
 		sprite.frame = f   # sync frame back
 		
 func die():
+	death.emit(1)
 	queue_free()
 	get_parent().queue_free()
 

@@ -6,8 +6,12 @@ var frog : Area2D
 var card : Area2D
 var player_hand : Node2D
 
+const cost := 50
+
 var is_hovering = false
 var picked_up = false
+
+var is_to_expensive = true
 
 var can_be_placed = true
 var can_be_placed_frogs = true
@@ -20,7 +24,7 @@ var first_mouse_input = true
 var is_colliding_with = 0
 var path : TileMapLayer
 
-signal remove(card: Node2D)
+signal remove(card: Node2D, cost: int)
 
 
 
@@ -57,10 +61,10 @@ func _process(delta: float) -> void:
 			var tower_instance = tower_scene.instantiate()
 			tower_instance.position = get_global_mouse_position()
 			player_hand.get_parent().get_child(4).add_child(tower_instance)
-			remove.emit(self)
+			remove.emit(self, cost)
 		
 			
-	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_hovering and first_mouse_input and !player_hand.selected_card:
+	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and is_hovering and first_mouse_input and !player_hand.selected_card and !is_to_expensive:
 		picked_up = true
 		player_hand.selected_card = self
 		x_pos_before_pickup = position.x

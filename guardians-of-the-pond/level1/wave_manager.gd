@@ -3,6 +3,8 @@ extends Node2D
 @export var enemy_path :  Path2D
 @export var tbw := 5
 
+signal UpdateCoins()
+
 signal wave_done()
 
 var current_wave := 0
@@ -50,6 +52,7 @@ func spawn_enemy(scene: PackedScene) -> void:
 	var follower := PathFollow2D.new()
 	enemy_path.add_child.call_deferred(follower)
 	follower.add_child(enemy)
+	enemy.connect("death", Callable(self, "_on_enemy_death"))
 	
 
 var can_start = true
@@ -65,3 +68,6 @@ func _on_start_pressed() -> void:
 		get_tree().paused = true
 		get_child(0).text = "Continue"
 	
+
+func _on_enemy_death(amount: int):
+	UpdateCoins.emit(amount)
