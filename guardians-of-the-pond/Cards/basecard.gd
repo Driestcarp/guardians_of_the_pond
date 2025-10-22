@@ -6,7 +6,7 @@ var frog : Area2D
 var card : Area2D
 var player_hand : Node2D
 
-const cost := 10
+const cost = 10
 
 var is_hovering = false
 var picked_up = false
@@ -41,7 +41,14 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
+	if is_to_expensive:
+		modulate.r = 0.7
+		modulate.g = 0.7
+		modulate.b = 0.7
+	else:
+		modulate.r = 1
+		modulate.g = 1
+		modulate.b = 1
 		
 	var local_pos = path.to_local(get_global_mouse_position())  # converts global -> TileMap local
 	var tile = path.local_to_map(local_pos)   # converts local pos -> tile coords

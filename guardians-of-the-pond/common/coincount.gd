@@ -1,7 +1,7 @@
 extends Node2D
 
-
-var coins := 100
+signal Update();
+var coins := 10
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,5 +18,6 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_UpdateCoins(amount: int):
+	Update.emit()
 	coins += amount
 	$coinLabel.text = "Coins " + str(coins)

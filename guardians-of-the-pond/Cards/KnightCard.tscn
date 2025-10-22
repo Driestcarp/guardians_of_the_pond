@@ -114,7 +114,8 @@ offset_left = -65.99997
 offset_top = -7.0000076
 offset_right = 72.0
 offset_bottom = 67.99999
-text = "The Slashing Frog, Went thorugh frog knight school"
+text = "The Slashing Frog
+Cost: 50 coins"
 label_settings = SubResource("LabelSettings_3dts0")
 autowrap_mode = 3
 

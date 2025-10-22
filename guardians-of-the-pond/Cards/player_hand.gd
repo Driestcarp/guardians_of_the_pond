@@ -27,7 +27,7 @@ func _ready() -> void:
 	coinCount = $"../Coincount"
 	
 	wavemanager.connect("wave_done", Callable(self, "_on_wave_done"))
-	wavemanager.connect("UpdateCoins", Callable(self, "_on_Coin_Update"))
+	coinCount.connect("Update", Callable(self, "_on_Coin_Update"))
 	
 	_on_Coin_Update()
 	
@@ -60,6 +60,7 @@ func _on_card_removal(card, cost):
 	player_hand.erase(card)
 	card.queue_free()
 	update_hand_position()
+	_on_Coin_Update()
 	
 func refresh_hand():
 	for i in range(HAND_COUNT): 

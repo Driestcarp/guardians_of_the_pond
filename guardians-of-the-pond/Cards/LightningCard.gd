@@ -36,6 +36,15 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if is_to_expensive:
+		modulate.r = 0.7
+		modulate.g = 0.7
+		modulate.b = 0.7
+	else:
+		modulate.r = 1
+		modulate.g = 1
+		modulate.b = 1
+		
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and picked_up and first_mouse_input and can_be_placed:
 		picked_up = false
 		get_parent().selected_card = null
