@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://hxwggfw3vs6r"]
+
+[ext_resource type="Script" uid="uid://c262gu3dddaes" path="res://Enemies/code/silverfish.gd" id="1_rsiav"]
+[ext_resource type="Texture2D" uid="uid://de2osbcmqwpkg" path="res://assets/sprites/silverfish.png" id="2_rsiav"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gs06i"]
+radius = 9.0
+height = 28.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_keeq2"]
+atlas = ExtResource("2_rsiav")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g6i5"]
+atlas = ExtResource("2_rsiav")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6sbjk"]
+atlas = ExtResource("2_rsiav")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8isc"]
+atlas = ExtResource("2_rsiav")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b1niv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_keeq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g6i5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6sbjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8isc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Silverfish" type="CharacterBody2D"]
+rotation = -1.5708
+script = ExtResource("1_rsiav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_gs06i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 3
+texture_repeat = 1
+position = Vector2(0.2500298, -3.5000038)
+rotation = 3.1415927
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_b1niv")
+autoplay = "default"
+frame_progress = 0.60537285

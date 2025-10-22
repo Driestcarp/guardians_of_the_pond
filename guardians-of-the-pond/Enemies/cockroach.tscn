@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://c7lmcxs5fk7gd"]
+
+[ext_resource type="Texture2D" uid="uid://cp0pxpe1drpy5" path="res://assets/sprites/cockroach.png" id="1_hnqss"]
+[ext_resource type="Script" uid="uid://ch7fm2hb4yp76" path="res://Enemies/code/cockroach.gd" id="1_vsuwk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hnqss"]
+radius = 11.0
+height = 36.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vsuwk"]
+atlas = ExtResource("1_hnqss")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36uyv"]
+atlas = ExtResource("1_hnqss")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wftho"]
+atlas = ExtResource("1_hnqss")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0urbv"]
+atlas = ExtResource("1_hnqss")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vntoo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vsuwk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36uyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wftho")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0urbv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="Cockroach" type="CharacterBody2D"]
+rotation = -1.5708
+script = ExtResource("1_vsuwk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_hnqss")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 3
+texture_repeat = 1
+position = Vector2(0.25001526, 0.49999666)
+rotation = 3.1415927
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_vntoo")
+autoplay = "default"
+frame_progress = 0.95337504

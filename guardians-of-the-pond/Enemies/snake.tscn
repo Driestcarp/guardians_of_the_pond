@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://c2bw5yp4y3p57"]
+
+[ext_resource type="Texture2D" uid="uid://xvt0wselkxng" path="res://assets/sprites/snake.png" id="1_csum8"]
+[ext_resource type="Script" uid="uid://d1gxghvchmwee" path="res://Enemies/code/snake.gd" id="1_yqn3h"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yqn3h"]
+radius = 14.999996
+height = 122.00001
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trp2g"]
+atlas = ExtResource("1_csum8")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2oep"]
+atlas = ExtResource("1_csum8")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbatg"]
+atlas = ExtResource("1_csum8")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gh1y8"]
+atlas = ExtResource("1_csum8")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n0twl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trp2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2oep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbatg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gh1y8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="snake" type="CharacterBody2D"]
+rotation = -1.5708
+script = ExtResource("1_yqn3h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.0001373, -37.999996)
+shape = SubResource("CapsuleShape2D_yqn3h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 3
+texture_repeat = 1
+position = Vector2(2.0002027, -55.999992)
+rotation = 3.1415927
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_n0twl")
+autoplay = "default"
+frame_progress = 0.9294554
