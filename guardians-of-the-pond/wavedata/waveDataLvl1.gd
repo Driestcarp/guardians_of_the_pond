@@ -3,23 +3,18 @@ extends Node
 var waves := [
 	{
 		"enemies": [
-			{"type": "res://Enemies/fly.tscn", "count": 9, "spawn_rate": 10.0},
-			{"type": "res://Enemies/fly.tscn", "count": 1, "spawn_rate": 0.5},
-			{"type": "res://Enemies/snake.tscn", "count": 4, "spawn_rate": 0.75},
+			{"type": "res://Enemies/fly.tscn", "count": 10, "spawn_rate": 1},	
 		]
 	},
 	{
 		"enemies": [
-			{"type": "res://Enemies/cockroach.tscn", "count": 2, "spawn_rate": 1.0},
-			{"type": "res://Enemies/cockroach.tscn", "count": 1, "spawn_rate": 0.1},
-			{"type": "res://Enemies/silverfish.tscn", "count": 10, "spawn_rate": 5.0},
-			{"type": "res://Enemies/fly.tscn", "count": 5, "spawn_rate": 2.0},
-			{"type": "res://Enemies/mosquito.tscn", "count": 10, "spawn_rate": 5.0},
-		]
+			{"type": "res://Enemies/cockroach.tscn", "count": 2, "spawn_rate": 0.5},
+			{"type": "res://Enemies/fly.tscn", "count": 10, "spawn_rate": 1.5}
+		] 
 	},
 	{
 		"enemies": [
-			{"type": "res://Enemies/cockroach.tscn", "count": 2, "spawn_rate": 0.1},
+			{"type": "res://Enemies/cockroach.tscn", "count": 200, "spawn_rate": 100},
 			{"type": "res://Enemies/fly.tscn", "count": 1, "spawn_rate": 2},
 			{"type": "res://Enemies/mosquito.tscn", "count": 1, "spawn_rate": 2},
 			{"type": "res://Enemies/fly.tscn", "count": 1, "spawn_rate": 2},

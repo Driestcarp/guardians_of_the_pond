@@ -1,6 +1,6 @@
 extends Node2D
 @export var tower_range = 200
-@export var frog_damage = 1
+@export var frog_damage = 2
 @export var fire_rate = 2
 var can_attack = true
 

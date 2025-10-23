@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cbiar7wwwhcrb"]
+[gd_scene load_steps=9 format=3 uid="uid://c7lmcxs5fk7gd"]
 
 [ext_resource type="Texture2D" uid="uid://cp0pxpe1drpy5" path="res://assets/sprites/cockroach.png" id="1_hnqss"]
 [ext_resource type="Script" uid="uid://ch7fm2hb4yp76" path="res://Enemies/code/cockroach.gd" id="1_vsuwk"]
