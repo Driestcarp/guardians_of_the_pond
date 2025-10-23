@@ -7,11 +7,7 @@ extends Control
 signal updateCount(count: int, card_id: String)
 signal updateCardCount(count: int, card_id: String)
 
-var collection: Dictionary = {
-	"Frog": 30,
-	"Knight": 5,
-	"Lightning": 5
-}
+var collection: Dictionary
 
 var current_deck: Array[deckCard] = []
 var DECK_LIMIT = 30
@@ -26,6 +22,7 @@ func _ready() -> void:
 	load_card_count()
 
 func load_collection():
+	collection = SaveManager.get_collection()
 	
 	for card_id in collection.keys():
 		print(card_id)
