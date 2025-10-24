@@ -18,6 +18,6 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_UpdateCoins(amount: int):
-	Update.emit()
 	coins += amount
+	Update.emit()
 	$coinLabel.text = "Coins " + str(coins)
