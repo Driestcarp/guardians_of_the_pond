@@ -44,3 +44,5 @@ func you_win():
 	
 	if !SaveManager.has_card("Knight"):
 		SaveManager.add_to_collection("Knight", 5)
+	if !SaveManager.is_level_unlocked(2):
+		SaveManager.unlock_level(2)

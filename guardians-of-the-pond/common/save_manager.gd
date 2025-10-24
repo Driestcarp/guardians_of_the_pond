@@ -6,7 +6,7 @@ const SAVE_PATH := "user://save.json"
 # Default save structure
 static func get_default_save() -> Dictionary:
 	return {
-		"levels": { "1": true }, # level 1 unlocked by default
+		"levels": { "1": true, "2": false, "3": false }, # level 1 unlocked by default
 		"collection": {"Frog": 30},
 	}
 
@@ -40,14 +40,19 @@ static func load_game() -> Dictionary:
 	return parsed
 
 # --- Level handling ---
-static func unlock_level(level_id: String) -> void:
+static func unlock_level(level_id: int) -> void:
 	var data = load_game()
-	data.levels[level_id] = true
+	data["levels"][str(level_id)] = true
 	save_game(data)
 
-static func is_level_unlocked(level_id: String) -> bool:
+static func is_level_unlocked(level_id: int) -> bool:
 	var data = load_game()
-	return data.levels.get(level_id, false)
+	var temp
+	if str(level_id) in data["levels"]:
+		temp = data["levels"][str(level_id)]
+	if (temp != true):
+		return false
+	return temp
 
 # --- Collection handling ---
 static func add_to_collection(card_id: String, amount: int = 1) -> void:

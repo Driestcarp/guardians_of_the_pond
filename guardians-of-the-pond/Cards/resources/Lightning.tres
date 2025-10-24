@@ -6,5 +6,6 @@
 script = ExtResource("1_0vysk")
 card_id = "Lightning"
 card_name = "Lightning Spell"
+cost = 20
 description = "Lightning Spell! Ka-Chow!"
 metadata/_custom_type_script = "uid://ma0fsirylu71"

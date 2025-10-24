@@ -1,14 +1,14 @@
-[gd_scene load_steps=6 format=3 uid="uid://bshh3jckycpf8"]
+[gd_scene load_steps=8 format=3 uid="uid://bshh3jckycpf8"]
 
 [ext_resource type="Script" uid="uid://226kr4vvwufn" path="res://menu/main_screen.gd" id="1_tlfgv"]
 [ext_resource type="Texture2D" uid="uid://wlyd3sl0mhd5" path="res://assets/main_screen.png" id="2_gg6i1"]
 [ext_resource type="Texture2D" uid="uid://btwc6ylps4mm3" path="res://assets/sprites/buttons/Start button.png" id="3_tlfgv"]
+[ext_resource type="Texture2D" uid="uid://ebu7qtbw1qtc" path="res://assets/sprites/buttons/Startbuttonpressed.png" id="4_p73h0"]
+[ext_resource type="Texture2D" uid="uid://48toktvdfdnq" path="res://assets/sprites/buttons/Deckbuilderbutton.png" id="4_rrt4v"]
+[ext_resource type="Texture2D" uid="uid://d3auhp0rx8nic" path="res://assets/sprites/buttons/Deckbuilderbuttonpressed.png" id="5_p73h0"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_tlfgv"]
 font_size = 74
-
-[sub_resource type="LabelSettings" id="LabelSettings_gg6i1"]
-font_size = 33
 
 [node name="main_screen" type="Control"]
 layout_mode = 3
@@ -45,28 +45,26 @@ vertical_alignment = 1
 texture_filter = 1
 layout_mode = 0
 offset_left = 832.0
-offset_top = 695.0
+offset_top = 522.0
 offset_right = 1088.0
-offset_bottom = 951.0
+offset_bottom = 778.0
 pivot_offset = Vector2(128, 128)
 texture_normal = ExtResource("3_tlfgv")
+texture_pressed = ExtResource("4_p73h0")
 stretch_mode = 0
 
-[node name="Deckbuilder" type="Button" parent="."]
+[node name="Deckbuilderbuttom" type="TextureButton" parent="."]
+texture_filter = 1
 layout_mode = 0
-offset_left = 46.0
-offset_top = 670.0
-offset_right = 237.0
-offset_bottom = 776.0
-
-[node name="Label" type="Label" parent="Deckbuilder"]
-layout_mode = 0
-offset_right = 147.0
-offset_bottom = 99.0
-text = "DeckBuilder"
-label_settings = SubResource("LabelSettings_gg6i1")
+offset_left = 838.0
+offset_top = 737.0
+offset_right = 1094.0
+offset_bottom = 993.0
+texture_normal = ExtResource("4_rrt4v")
+texture_pressed = ExtResource("5_p73h0")
+stretch_mode = 0
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="button_down" from="TextureButton" to="." method="_on_texture_button_button_down"]
 [connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
-[connection signal="pressed" from="Deckbuilder" to="." method="_on_deckbuilder_pressed"]
+[connection signal="pressed" from="Deckbuilderbuttom" to="." method="_on_deckbuilderbuttom_pressed"]

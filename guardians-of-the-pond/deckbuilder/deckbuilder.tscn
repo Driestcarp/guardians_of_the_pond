@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://bubxpp0nt6oqf"]
+[gd_scene load_steps=5 format=3 uid="uid://bubxpp0nt6oqf"]
 
 [ext_resource type="Script" uid="uid://b8df1bmjspotp" path="res://deckbuilder/deckbuilder.gd" id="1_3gmxt"]
 [ext_resource type="Texture2D" uid="uid://wuf603yvbu7l" path="res://assets/sprites/buttons/Savebutton.png" id="2_l5ffb"]
+[ext_resource type="Texture2D" uid="uid://d2xu5q3apyw3l" path="res://assets/sprites/buttons/Backbutton.png" id="3_7djyq"]
+[ext_resource type="Texture2D" uid="uid://ci7ldcafte3y" path="res://assets/sprites/buttons/Backbuttonpressed.png" id="4_qnhfg"]
 
 [node name="Deckbuilder" type="Control"]
 custom_minimum_size = Vector2(1920, 1080)
@@ -13,6 +15,7 @@ script = ExtResource("1_3gmxt")
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
+dragging_enabled = false
 
 [node name="CollectionPanel" type="ScrollContainer" parent="HSplitContainer"]
 clip_contents = false
@@ -22,8 +25,6 @@ layout_mode = 2
 [node name="CollectionGrid" type="GridContainer" parent="HSplitContainer/CollectionPanel"]
 custom_minimum_size = Vector2(960, 1080)
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
 columns = 4
 
 [node name="DeckPanel" type="VBoxContainer" parent="HSplitContainer"]
@@ -36,21 +37,27 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 1000)
 layout_mode = 2
 
-[node name="TextureButton" type="TextureButton" parent="."]
+[node name="Savebutton" type="TextureButton" parent="."]
+texture_filter = 1
 layout_mode = 0
-offset_left = 895.0
-offset_top = 1010.0
-offset_right = 959.0
-offset_bottom = 1074.0
+offset_left = 856.0
+offset_top = 950.0
+offset_right = 920.0
+offset_bottom = 1014.0
+scale = Vector2(2, 2)
 texture_normal = ExtResource("2_l5ffb")
 
-[node name="BackButton" type="Button" parent="."]
+[node name="Backbutton" type="TextureButton" parent="."]
+texture_filter = 1
 layout_mode = 0
-offset_left = 990.0
-offset_top = 1022.0
-offset_right = 1098.0
-offset_bottom = 1068.0
+offset_left = 1002.0
+offset_top = 951.0
+offset_right = 1066.0
+offset_bottom = 1015.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("3_7djyq")
+texture_pressed = ExtResource("4_qnhfg")
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
-[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Savebutton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="Backbutton" to="." method="_on_backbutton_pressed"]

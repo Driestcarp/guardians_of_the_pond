@@ -24,5 +24,6 @@ func _on_button_pressed() -> void:
 	get_tree().quit()
 
 
-func _on_deckbuilder_pressed() -> void:
+
+func _on_deckbuilderbuttom_pressed() -> void:
 	get_tree().change_scene_to_file("res://deckbuilder/deckbuilder.tscn")

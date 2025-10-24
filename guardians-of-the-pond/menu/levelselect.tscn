@@ -1,44 +1,107 @@
-[gd_scene load_steps=8 format=3 uid="uid://cccb7d1xwojqh"]
+[gd_scene load_steps=20 format=3 uid="uid://cccb7d1xwojqh"]
 
 [ext_resource type="Texture2D" uid="uid://ba10ofp285sg0" path="res://assets/sprites/buttons/level1button.png" id="1_dbw3c"]
 [ext_resource type="Script" uid="uid://e8yslg8r2dnw" path="res://menu/levelselect.gd" id="1_skn4m"]
 [ext_resource type="Texture2D" uid="uid://c0jgjxcvoc7nf" path="res://assets/sprites/buttons/level1buttonpressed.png" id="2_skn4m"]
 [ext_resource type="Texture2D" uid="uid://ck05n1obcq8o5" path="res://assets/sprites/buttons/level2button.png" id="4_5jvx8"]
+[ext_resource type="Texture2D" uid="uid://c7ytobr3kuix0" path="res://assets/sprites/buttons/level1buttonlocked.png" id="4_7t6uy"]
 [ext_resource type="Texture2D" uid="uid://324t6d4tj26k" path="res://assets/sprites/buttons/level2buttonpressed.png" id="5_b2enr"]
 [ext_resource type="Texture2D" uid="uid://bs8uweb1sr0dd" path="res://assets/sprites/buttons/level3button.png" id="6_mqn73"]
 [ext_resource type="Texture2D" uid="uid://c2sk0mrw0k3oe" path="res://assets/sprites/buttons/level3buttonpressed.png" id="7_7t6uy"]
+[ext_resource type="Texture2D" uid="uid://dfy2mnsdl5psr" path="res://assets/sprites/buttons/level2buttonlocked.png" id="7_12unt"]
+[ext_resource type="Texture2D" uid="uid://boswdi3r7c3q6" path="res://assets/sprites/buttons/level3buttonlocked.png" id="10_bxgas"]
+[ext_resource type="Texture2D" uid="uid://c2ykqs13rts8j" path="res://assets/stonebackground'.png" id="11_bxgas"]
+[ext_resource type="Texture2D" uid="uid://b0ass3twmhy5n" path="res://assets/sprites/buttons/level4button.png" id="11_og57k"]
+[ext_resource type="Texture2D" uid="uid://capd3xjrubhir" path="res://assets/sprites/buttons/level4buttonpressed.png" id="12_s8or0"]
+[ext_resource type="Texture2D" uid="uid://doqhqnyd03vm8" path="res://assets/sprites/buttons/level4buttonlocked.png" id="13_qt5a7"]
+[ext_resource type="Texture2D" uid="uid://c200tb84w4wav" path="res://assets/sprites/buttons/level5button.png" id="14_qt5a7"]
+[ext_resource type="Texture2D" uid="uid://870ahqh0h5kl" path="res://assets/sprites/buttons/level5buttonpressed.png" id="15_w5qr6"]
+[ext_resource type="Texture2D" uid="uid://4urtq2732shm" path="res://assets/sprites/buttons/level5buttonlocked.png" id="16_rdmpr"]
+[ext_resource type="Texture2D" uid="uid://d2xu5q3apyw3l" path="res://assets/sprites/buttons/Backbutton.png" id="18_hjhk3"]
+[ext_resource type="Texture2D" uid="uid://ci7ldcafte3y" path="res://assets/sprites/buttons/Backbuttonpressed.png" id="19_hgv82"]
 
 [node name="Levelselect" type="Node2D"]
 script = ExtResource("1_skn4m")
 
 [node name="Level1" type="TextureButton" parent="."]
 texture_filter = 1
-offset_right = 128.0
-offset_bottom = 128.0
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 256.0
+offset_bottom = 256.0
+scale = Vector2(2, 2)
 pivot_offset = Vector2(64, 64)
 texture_normal = ExtResource("1_dbw3c")
 texture_pressed = ExtResource("2_skn4m")
+texture_disabled = ExtResource("4_7t6uy")
 stretch_mode = 0
 
 [node name="Level2" type="TextureButton" parent="."]
 texture_filter = 1
-offset_left = 128.0
-offset_right = 256.0
-offset_bottom = 128.0
+offset_left = 384.0
+offset_top = 128.0
+offset_right = 512.0
+offset_bottom = 256.0
+scale = Vector2(2, 2)
 pivot_offset = Vector2(64, 64)
 texture_normal = ExtResource("4_5jvx8")
 texture_pressed = ExtResource("5_b2enr")
+texture_disabled = ExtResource("7_12unt")
 stretch_mode = 0
 
 [node name="Level3" type="TextureButton" parent="."]
 texture_filter = 1
-offset_left = 256.0
-offset_right = 384.0
-offset_bottom = 128.0
+offset_left = 640.0
+offset_top = 128.0
+offset_right = 768.0
+offset_bottom = 256.0
+scale = Vector2(2, 2)
 pivot_offset = Vector2(64, 64)
 texture_normal = ExtResource("6_mqn73")
 texture_pressed = ExtResource("7_7t6uy")
+texture_disabled = ExtResource("10_bxgas")
 stretch_mode = 0
+
+[node name="Level4" type="TextureButton" parent="."]
+texture_filter = 1
+offset_left = 832.0
+offset_top = 64.0
+offset_right = 960.0
+offset_bottom = 192.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("11_og57k")
+texture_pressed = ExtResource("12_s8or0")
+texture_disabled = ExtResource("13_qt5a7")
+stretch_mode = 0
+
+[node name="Level5" type="TextureButton" parent="."]
+texture_filter = 1
+offset_left = 1088.0
+offset_top = 64.0
+offset_right = 1216.0
+offset_bottom = 192.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("14_qt5a7")
+texture_pressed = ExtResource("15_w5qr6")
+texture_disabled = ExtResource("16_rdmpr")
+stretch_mode = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -3
+texture_filter = 1
+position = Vector2(960, 540)
+scale = Vector2(40, 40)
+texture = ExtResource("11_bxgas")
+
+[node name="Backbutton" type="TextureButton" parent="."]
+texture_filter = 1
+offset_left = 832.0
+offset_top = 824.0
+offset_right = 896.0
+offset_bottom = 888.0
+scale = Vector2(4, 4)
+texture_normal = ExtResource("18_hjhk3")
+texture_pressed = ExtResource("19_hgv82")
 
 [connection signal="button_down" from="Level1" to="." method="_on_texture_button_button_down"]
 [connection signal="pressed" from="Level1" to="." method="_on_texture_button_pressed"]
@@ -46,3 +109,4 @@ stretch_mode = 0
 [connection signal="pressed" from="Level2" to="." method="_on_level_2_pressed"]
 [connection signal="button_down" from="Level3" to="." method="_on_level_3_button_down"]
 [connection signal="pressed" from="Level3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="Backbutton" to="." method="_on_backbutton_pressed"]

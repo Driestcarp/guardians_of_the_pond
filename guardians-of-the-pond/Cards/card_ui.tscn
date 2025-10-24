@@ -1,26 +1,42 @@
-[gd_scene load_steps=3 format=3 uid="uid://hmfpv3ud0ay6"]
+[gd_scene load_steps=5 format=3 uid="uid://hmfpv3ud0ay6"]
 
 [ext_resource type="Script" uid="uid://dcj83ij8bq50a" path="res://Cards/card_ui.gd" id="1_e4bcd"]
 [ext_resource type="Texture2D" uid="uid://d13qw8byrd6ij" path="res://assets/sprites/card.png" id="2_1lpmf"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_e4bcd"]
+font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_1lpmf"]
+font_size = 12
+
 [node name="CardUi" type="Control"]
-custom_minimum_size = Vector2(300, 200)
 layout_mode = 3
 anchors_preset = 0
-offset_left = -49.0
-offset_top = -53.0
-offset_right = 50.0
-offset_bottom = 62.0
 script = ExtResource("1_e4bcd")
+metadata/_edit_use_anchors_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(49, 53)
+position = Vector2(94, 128)
+scale = Vector2(2, 2)
 texture = ExtResource("2_1lpmf")
 
 [node name="NameLabel" type="Label" parent="Sprite2D"]
-offset_left = -19.0
-offset_top = -5.0
-offset_right = 21.0
-offset_bottom = 18.0
+offset_left = -36.0
+offset_top = -7.0
+offset_right = 37.0
+offset_bottom = 16.0
+label_settings = SubResource("LabelSettings_e4bcd")
 autowrap_mode = 3
+
+[node name="CostLabel" type="Label" parent="Sprite2D"]
+anchors_preset = -1
+anchor_left = 0.14893617
+anchor_top = 0.65625
+anchor_right = 0.85106385
+anchor_bottom = 0.8515625
+offset_left = -47.0
+offset_top = -64.0
+offset_right = -47.0
+offset_bottom = -64.0
+label_settings = SubResource("LabelSettings_1lpmf")
