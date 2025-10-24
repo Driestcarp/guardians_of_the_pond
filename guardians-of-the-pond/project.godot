@@ -17,7 +17,9 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-WaveDataLvl1="*res://wavedata/waveDataLvl1.gd"
+WaveDataLvl1="*res://levels/wavedata/waveDataLvl1.gd"
+WaveDataLvl3="*res://levels/wavedata/waveDataLvl3.gd"
+WaveDataLvl2="*res://levels/wavedata/waveDataLvl2.gd"
 
 [display]
 
