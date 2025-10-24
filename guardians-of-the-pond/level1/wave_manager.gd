@@ -7,6 +7,8 @@ signal UpdateCoins()
 
 signal wave_done()
 
+signal all_waves_done()
+
 var current_wave := 0
 var spawning := false
 
@@ -37,11 +39,13 @@ func spawn_wave(wave: Dictionary) -> void:
 			return
 		await get_tree().process_frame
 		
-	current_wave += 1
-	
 	
 	wave_done.emit()
 	
+	current_wave += 1
+	if current_wave >= WaveDataLvl1.waves.size():
+		print("ALL WAVES DONE!")
+		all_waves_done.emit()
 	#await get_tree().create_timer(tbw).timeout
 	#start_wave(current_wave)
 	can_start = true

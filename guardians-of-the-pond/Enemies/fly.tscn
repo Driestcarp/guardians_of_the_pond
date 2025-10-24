@@ -40,6 +40,7 @@ animations = [{
 [node name="Fluga" type="CharacterBody2D"]
 rotation = -1.5708
 script = ExtResource("1_jxpci")
+max_hp = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_ue5ts")

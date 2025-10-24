@@ -9,7 +9,7 @@ func _ready() -> void:
 	waveLabel = $WAVE
 	var wavemanager = get_parent().get_node("level_path").get_node("WaveManager2")
 	wavemanager.connect("wave_done", Callable(self, "_on_wave_done"))
-	waveLabel.text = "Wave: " + str(wave)
+	waveLabel.text = "Wave: " + str(wave + 1)
 	
 	hpLabel = $HP
 	var topnode = get_parent()
@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 
 func _on_wave_done() -> void:
 	wave += 1
-	waveLabel.text = "Wave: " + str(wave)
+	waveLabel.text = "Wave: " + str(wave + 1)
 
 func _on_hp_update(hp: int) -> void:
 	hpLabel.text = "HP: " + str(hp)

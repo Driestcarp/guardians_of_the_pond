@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cgo5igqeygcad"]
+[gd_scene load_steps=9 format=3 uid="uid://c2bw5yp4y3p57"]
 
 [ext_resource type="Texture2D" uid="uid://xvt0wselkxng" path="res://assets/sprites/snake.png" id="1_csum8"]
 [ext_resource type="Script" uid="uid://d1gxghvchmwee" path="res://Enemies/code/snake.gd" id="1_yqn3h"]
@@ -46,6 +46,7 @@ animations = [{
 [node name="snake" type="CharacterBody2D"]
 rotation = -1.5708
 script = ExtResource("1_yqn3h")
+max_hp = 20
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(1.0001373, -37.999996)

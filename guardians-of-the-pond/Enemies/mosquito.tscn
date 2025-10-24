@@ -37,6 +37,7 @@ animations = [{
 [node name="Mosquito" type="CharacterBody2D"]
 rotation = -1.5708
 script = ExtResource("1_qm1rp")
+max_hp = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_ue5ts")

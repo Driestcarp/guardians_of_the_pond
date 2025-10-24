@@ -46,6 +46,7 @@ animations = [{
 [node name="Cockroach" type="CharacterBody2D"]
 rotation = -1.5708
 script = ExtResource("1_vsuwk")
+max_hp = 30
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_hnqss")
