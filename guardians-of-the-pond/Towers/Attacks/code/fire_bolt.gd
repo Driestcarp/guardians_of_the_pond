@@ -22,8 +22,8 @@ func _process(delta: float) -> void:
 	if explode:
 		sprite.play("explotion")
 		rotation += randf_range(-0.1, 0.1)
-		scale = scale * 0.95
-		modulate.a = modulate.a * 0.95
+		#scale = scale * 0.95
+		modulate.a = modulate.a * 0.9
 	else :
 		var to_enemy = (enemy.global_position - global_position).normalized()
 		rotation = global_position.direction_to(enemy.global_position).angle()

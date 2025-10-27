@@ -70,7 +70,7 @@ func refresh_hand():
 				var random_card = current_deck[random_index]
 				current_deck.remove_at(random_index)
 				var path = "res://Cards/%sCard.trcn" % random_card
-				print(path)
+				#print(path)
 				var card_scene = load("res://Cards/%sCard.tscn" % random_card)
 				var new_card = card_scene.instantiate()
 				new_card.connect("remove", Callable(self, "_on_card_removal"))

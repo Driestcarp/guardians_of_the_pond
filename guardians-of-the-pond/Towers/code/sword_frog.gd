@@ -15,7 +15,6 @@ func _ready() -> void:
 	gray_cirkle = $range_cirkle/gray
 	gray_cirkle.hide()
 	sword_area.scale = Vector2(0,0)
-	print()
 		
 	animatedsprite.sprite_frames.set_animation_speed("attack", 14)
 	pass # Replace with function body.

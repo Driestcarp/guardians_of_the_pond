@@ -4,7 +4,9 @@ extends Node2D
 @export var tbw := 5
 
 var auto_start = false
-
+var lvl_list : Array
+var current_level
+var WaveData : Object
 signal UpdateCoins()
 
 signal wave_done()
@@ -13,16 +15,24 @@ var current_wave := 0
 var spawning := false
 
 func _ready() -> void:
+	current_level = get_parent().get_parent().name.to_int()
+	print("current_level: ", current_level)
+	lvl_list.append(WaveDataLvl1)
+	lvl_list.append(WaveDataLvl2)
+	lvl_list.append(WaveDataLvl3)
+	WaveData = lvl_list[current_level - 1]
+	print(lvl_list)
+	print(WaveData)
 	enemy_path = get_parent()
 	#start_wave(current_wave)
 	
 func start_wave(wave_index: int) -> void:
-	if wave_index >= WaveDataLvl1.waves.size():
+	if wave_index >= WaveData.waves.size():
 		spawning = false
 		print("ALL WAVES COMPLETED!")
 		return
 	spawning = true
-	var wave = WaveDataLvl1.waves[wave_index]
+	var wave = WaveData.waves[wave_index]
 	spawn_wave(wave)
 	
 func spawn_wave(wave: Dictionary) -> void:
@@ -82,3 +92,7 @@ func _on_enemy_death(amount: int):
 
 func _on_toggle_pressed() -> void:
 	auto_start = !auto_start
+	if auto_start:
+		get_child(1).text = "Auto: ON"
+	else:
+		get_child(1).text = "Auto: OFF"

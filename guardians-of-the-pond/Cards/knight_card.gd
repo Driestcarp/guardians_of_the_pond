@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 	var local_pos = path.to_local(get_global_mouse_position())  # converts global -> TileMap local
 	var tile = path.local_to_map(local_pos)   # converts local pos -> tile coords
 	var currtile = path.get_cell_atlas_coords( tile)
-	var allowed_y = [3, 4, 5]
+	var allowed_y = [0, 1, 2, 3, 4, 5]
 	can_be_placed_path = currtile.x == 0 and currtile.y in allowed_y
 	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and picked_up and first_mouse_input and can_be_placed:
