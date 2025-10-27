@@ -1,10 +1,11 @@
 extends Control
 var level 
 func _ready() -> void:
-	for child_node in get_tree().root.get_children():
-		print(child_node)
+	#for child_node in get_tree().root.get_children():
+		#print(child_node)
 #func _on_button_pressed() -> void:
 #	get_tree().change_scene_to_file("res://level1/level1.tscn")
+	pass
 
 
 

@@ -52,8 +52,12 @@ func calculate_card_position(index):
 	return x_offset
 
 func animate_card_to_pos(card, new_pos):
-	var tween = get_tree().create_tween()
-	tween.tween_property(card, "position", new_pos, 0.2)
+	if card.picked_up:
+		card.x_pos_before_pickup = new_pos.x
+		card.y_pos_before_pickup = new_pos.y
+	else:
+		var tween = get_tree().create_tween()
+		tween.tween_property(card, "position", new_pos, 0.2)
 
 func _on_card_removal(card, cost):
 	boughtCard.emit(-cost)
@@ -70,7 +74,7 @@ func refresh_hand():
 				var random_card = current_deck[random_index]
 				current_deck.remove_at(random_index)
 				var path = "res://Cards/%sCard.trcn" % random_card
-				print(path)
+				#print(path)
 				var card_scene = load("res://Cards/%sCard.tscn" % random_card)
 				var new_card = card_scene.instantiate()
 				new_card.connect("remove", Callable(self, "_on_card_removal"))
