@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=4 uid="uid://dp6xh7svwn6f8"]
 
-[ext_resource type="Script" uid="uid://b7ae28j5osv5g" path="res://levels/level.gd" id="1_tbwgw"]
+[ext_resource type="Script" uid="uid://dhamc6gutatx2" path="res://levels/level2/level2.gd" id="1_tbwgw"]
 [ext_resource type="Texture2D" uid="uid://q6cjnjedldtk" path="res://assets/grass_tileset_64x64.png" id="2_0hs1l"]
 [ext_resource type="PackedScene" uid="uid://b2tw8hh58e53a" path="res://levels/wave_manager.tscn" id="3_lq7i0"]
 [ext_resource type="PackedScene" uid="uid://cvbpgtdlrqvxp" path="res://menu_test.tscn" id="4_6k5uf"]
