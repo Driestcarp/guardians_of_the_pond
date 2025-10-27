@@ -17,12 +17,12 @@ func _ready() -> void:
 	#start_wave(current_wave)
 	
 func start_wave(wave_index: int) -> void:
-	if wave_index >= WaveDataLvl1.waves.size():
+	if wave_index >= Message.waves.size():
 		spawning = false
 		print("ALL WAVES COMPLETED!")
 		return
 	spawning = true
-	var wave = WaveDataLvl1.waves[wave_index]
+	var wave = Message.waves[wave_index]
 	spawn_wave(wave)
 	
 func spawn_wave(wave: Dictionary) -> void:
@@ -43,7 +43,7 @@ func spawn_wave(wave: Dictionary) -> void:
 	wave_done.emit()
 	
 	current_wave += 1
-	if current_wave >= WaveDataLvl1.waves.size():
+	if current_wave >= Message.waves.size():
 		print("ALL WAVES DONE!")
 		all_waves_done.emit()
 	#await get_tree().create_timer(tbw).timeout

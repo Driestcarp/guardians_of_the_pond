@@ -41,6 +41,14 @@ var waves := [
 			{"type": "res://Enemies/snake.tscn", "count": 2, "spawn_rate":2},
 			{"type": "res://Enemies/fly.tscn", "count": 5, "spawn_rate": 2.5},
 			{"type": "res://Enemies/cockroach.tscn", "count": 4, "spawn_rate": 2},
+		]
+	},
+	{
+		"enemies": [
+			{"type": "res://Enemies/cockroach.tscn", "count": 4, "spawn_rate": 4},
+			{"type": "res://Enemies/snake.tscn", "count": 2, "spawn_rate":2},
+			{"type": "res://Enemies/cockroach.tscn", "count": 4, "spawn_rate": 4},
+			{"type": "res://Enemies/snake.tscn", "count": 2, "spawn_rate":2},
 			]
 		}
 ]

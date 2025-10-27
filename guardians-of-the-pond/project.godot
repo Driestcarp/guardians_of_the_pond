@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 WaveDataLvl1="*res://levels/wavedata/waveDataLvl1.gd"
 WaveDataLvl3="*res://levels/wavedata/waveDataLvl3.gd"
 WaveDataLvl2="*res://levels/wavedata/waveDataLvl2.gd"
+Message="*res://levels/wavedata/message.gd"
 
 [display]
 
