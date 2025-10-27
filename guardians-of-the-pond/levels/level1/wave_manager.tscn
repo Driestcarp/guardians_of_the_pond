@@ -20,4 +20,4 @@ scale = Vector2(2, 2)
 text = "Auto "
 
 [connection signal="pressed" from="start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="toggle" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="toggle" to="." method="_on_toggle_pressed"]
