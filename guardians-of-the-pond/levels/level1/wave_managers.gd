@@ -1,0 +1,81 @@
+extends Node2D
+
+@export var enemy_path :  Path2D
+@export var tbw := 5
+
+signal UpdateCoins()
+
+signal wave_done()
+
+signal all_waves_done()
+
+var current_wave := 0
+var spawning := false
+
+func _ready() -> void:
+	enemy_path = get_parent()
+	#start_wave(current_wave)
+	
+func start_wave(wave_index: int) -> void:
+	if wave_index >= Message.waves.size():
+		spawning = false
+		print("ALL WAVES COMPLETED!")
+		return
+	spawning = true
+	var wave = Message.waves[wave_index]
+	spawn_wave(wave)
+	
+func spawn_wave(wave: Dictionary) -> void:
+	for group in wave.enemies:
+		var enemy_scene: PackedScene = load(group.type)
+		var count: int = group.count
+		var rate: float = group.spawn_rate
+		for i in count:
+			spawn_enemy(enemy_scene)
+			await get_tree().create_timer(1/rate).timeout
+	spawning = false
+	while get_parent().get_children().size() > 1:
+		if get_tree() == null:
+			return
+		await get_tree().process_frame
+		
+	
+	wave_done.emit()
+	
+	current_wave += 1
+	if current_wave >= Message.waves.size():
+		print("ALL WAVES DONE!")
+		all_waves_done.emit()
+	#await get_tree().create_timer(tbw).timeout
+	#start_wave(current_wave)
+	can_start = true
+	get_child(0).text = "Next wave"
+	
+func spawn_enemy(scene: PackedScene) -> void:
+	var enemy = scene.instantiate()
+	var follower := PathFollow2D.new()
+	enemy_path.add_child.call_deferred(follower)
+	follower.add_child(enemy)
+	enemy.connect("death", Callable(self, "_on_enemy_death"))
+	
+
+var can_start = true
+func _on_start_pressed() -> void:
+	if can_start:
+		start_wave(current_wave)
+		can_start = false
+		get_child(0).text = "Pause"
+	elif get_tree().paused:
+		get_tree().paused = false
+		get_child(0).text = "Pause"
+	elif !get_tree().paused:
+		get_tree().paused = true
+		get_child(0).text = "Continue"
+	
+
+func _on_enemy_death(amount: int):
+	UpdateCoins.emit(amount)
+
+
+func _on_toggle_pressed() -> void:
+	autostar

@@ -86,4 +86,3 @@ func _on_enemy_death(amount: int):
 
 func _on_toggle_pressed() -> void:
 	auto_start = !auto_start
-	pass # Replace with function body.
