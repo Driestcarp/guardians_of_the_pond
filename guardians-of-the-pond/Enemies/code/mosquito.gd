@@ -1,7 +1,7 @@
 extends CharacterBody2D
 @export var speed = 300
 @export var damage_amount = 1
-@export var max_hp: int = 2
+@export var max_hp: int = 8
 var hp: int
 
 signal death()

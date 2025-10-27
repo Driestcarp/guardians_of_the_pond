@@ -46,7 +46,7 @@ animations = [{
 [node name="snake" type="CharacterBody2D"]
 rotation = -1.5708
 script = ExtResource("1_yqn3h")
-max_hp = 20
+max_hp = 40
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(1.0001373, -37.999996)

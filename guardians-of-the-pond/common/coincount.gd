@@ -1,7 +1,7 @@
 extends Node2D
 
 signal Update();
-var coins := 10
+var coins := 20
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

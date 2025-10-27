@@ -11,18 +11,18 @@ signal all_waves_done()
 
 var current_wave := 0
 var spawning := false
-
+var auto_start := false
 func _ready() -> void:
 	enemy_path = get_parent()
 	#start_wave(current_wave)
 	
 func start_wave(wave_index: int) -> void:
-	if wave_index >= Message.waves.size():
+	if wave_index >= MRR.waves.size():
 		spawning = false
 		print("ALL WAVES COMPLETED!")
 		return
 	spawning = true
-	var wave = Message.waves[wave_index]
+	var wave = MRR.waves[wave_index]
 	spawn_wave(wave)
 	
 func spawn_wave(wave: Dictionary) -> void:
@@ -43,13 +43,17 @@ func spawn_wave(wave: Dictionary) -> void:
 	wave_done.emit()
 	
 	current_wave += 1
-	if current_wave >= Message.waves.size():
+	if current_wave >= MRR.waves.size():
 		print("ALL WAVES DONE!")
 		all_waves_done.emit()
 	#await get_tree().create_timer(tbw).timeout
 	#start_wave(current_wave)
 	can_start = true
-	get_child(0).text = "Next wave"
+	if auto_start == true:
+		start_wave(current_wave)
+		get_child(0).text = "Pause"
+	else:
+		get_child(0).text = "Next wave"
 	
 func spawn_enemy(scene: PackedScene) -> void:
 	var enemy = scene.instantiate()
@@ -78,4 +82,4 @@ func _on_enemy_death(amount: int):
 
 
 func _on_toggle_pressed() -> void:
-	autostar
+	auto_start != auto_start
