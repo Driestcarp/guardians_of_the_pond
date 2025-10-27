@@ -19,8 +19,11 @@ var card_ui_scene = preload("res://Cards/card_ui.tscn")
 func _ready() -> void:
 	
 	load_collection()
+	load_current_deck()
 	load_card_count()
+	refresh_deck_ui()
 
+# Loads our current collection from our saves
 func load_collection():
 	collection = SaveManager.get_collection()
 	
@@ -35,19 +38,30 @@ func load_collection():
 		collection_grid.add_child(card_holder)
 		card_holder.init(card_id)
 
+
+func load_current_deck():
+	var data = DeckManager.load_decks()
+	var deck = data["one"]
+	for card in deck:
+		collection[card["id"]] -= card["count"]
+		current_deck.append(deckCard.new(card["id"], card["count"]))
+	
 func load_card_count():
 	for card_id in collection.keys():
 		var tempcardcount = collection[card_id]
+
 		updateCardCount.emit(tempcardcount, card_id)
 
 func add_to_deck(card_id: String):
 	if !collection[card_id] > 0:
 		return
+		
 	var tempcount = 0
 	for card in current_deck:
 		tempcount += card.count
 	if tempcount >= DECK_LIMIT:
 		return 
+	
 	for card in current_deck:
 		if card.card_id == card_id:
 			card.count += 1

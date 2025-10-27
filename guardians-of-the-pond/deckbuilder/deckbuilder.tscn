@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://bubxpp0nt6oqf"]
+[gd_scene load_steps=7 format=3 uid="uid://bubxpp0nt6oqf"]
 
 [ext_resource type="Script" uid="uid://b8df1bmjspotp" path="res://deckbuilder/deckbuilder.gd" id="1_3gmxt"]
 [ext_resource type="Texture2D" uid="uid://wuf603yvbu7l" path="res://assets/sprites/buttons/Savebutton.png" id="2_l5ffb"]
 [ext_resource type="Texture2D" uid="uid://d2xu5q3apyw3l" path="res://assets/sprites/buttons/Backbutton.png" id="3_7djyq"]
+[ext_resource type="Texture2D" uid="uid://ctmnyexptsvn6" path="res://assets/sprites/buttons/Savebuttonpressed.png" id="3_qnhfg"]
 [ext_resource type="Texture2D" uid="uid://ci7ldcafte3y" path="res://assets/sprites/buttons/Backbuttonpressed.png" id="4_qnhfg"]
+[ext_resource type="Texture2D" uid="uid://c2ykqs13rts8j" path="res://assets/stonebackground'.png" id="6_5jws0"]
 
 [node name="Deckbuilder" type="Control"]
 custom_minimum_size = Vector2(1920, 1080)
@@ -40,23 +42,31 @@ layout_mode = 2
 [node name="Savebutton" type="TextureButton" parent="."]
 texture_filter = 1
 layout_mode = 0
-offset_left = 856.0
-offset_top = 950.0
-offset_right = 920.0
-offset_bottom = 1014.0
-scale = Vector2(2, 2)
+offset_left = 792.00006
+offset_top = 918.0
+offset_right = 856.00006
+offset_bottom = 982.0
+scale = Vector2(3, 3)
 texture_normal = ExtResource("2_l5ffb")
+texture_pressed = ExtResource("3_qnhfg")
 
 [node name="Backbutton" type="TextureButton" parent="."]
 texture_filter = 1
 layout_mode = 0
-offset_left = 1002.0
-offset_top = 951.0
-offset_right = 1066.0
-offset_bottom = 1015.0
-scale = Vector2(2, 2)
+offset_left = 999.00006
+offset_top = 920.0
+offset_right = 1063.0
+offset_bottom = 984.0
+scale = Vector2(3, 3)
 texture_normal = ExtResource("3_7djyq")
 texture_pressed = ExtResource("4_qnhfg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -3
+texture_filter = 1
+position = Vector2(960, 540)
+scale = Vector2(40, 40)
+texture = ExtResource("6_5jws0")
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="pressed" from="Savebutton" to="." method="_on_texture_button_pressed"]
