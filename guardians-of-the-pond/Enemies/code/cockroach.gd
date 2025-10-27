@@ -27,8 +27,8 @@ func flash_hurt() -> void:
 	modulate.b = 1
 		
 func die():
-	if hp == 0:
-		death.emit(1)
+	
+	death.emit(RandomCoins.get_random_coins())
 	queue_free()
 	get_parent().queue_free()
 

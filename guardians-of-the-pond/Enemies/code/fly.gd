@@ -41,7 +41,8 @@ func flash_hurt() -> void:
 		sprite.frame = f   # sync frame back
 		
 func die():
-	death.emit(1)
+	
+	death.emit(RandomCoins.get_random_coins())
 	queue_free()
 	get_parent().queue_free()
 

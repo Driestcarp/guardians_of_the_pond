@@ -21,6 +21,7 @@ WaveDataLvl1="*res://levels/wavedata/waveDataLvl1.gd"
 WaveDataLvl3="*res://levels/wavedata/waveDataLvl3.gd"
 WaveDataLvl2="*res://levels/wavedata/waveDataLvl2.gd"
 MRR="*res://levels/wavedata/message_round_robin.gd"
+Level2Waves="*res://levels/wavedata/level2_waves.gd"
 
 [display]
 

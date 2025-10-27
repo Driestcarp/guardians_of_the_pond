@@ -20,7 +20,7 @@ func _ready() -> void:
 	current_level = get_parent().get_parent().name.to_int()
 	print("current_level: ", current_level)
 	lvl_list.append(MRR)
-	lvl_list.append(WaveDataLvl2)
+	lvl_list.append(Level2Waves)
 	lvl_list.append(WaveDataLvl3)
 	WaveData = lvl_list[current_level - 1]
 	print(lvl_list)
