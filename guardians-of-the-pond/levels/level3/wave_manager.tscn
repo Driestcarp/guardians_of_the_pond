@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://olrqhilrkcwy"]
 
-[ext_resource type="Script" uid="uid://bc16d3siam2i2" path="res://levels/level1/wave_managers.gd" id="1_stgpv"]
+[ext_resource type="Script" uid="uid://bc16d3siam2i2" path="res://levels/level1/wave_manager.gd" id="1_stgpv"]
 
 [node name="WaveManager" type="Node2D"]
 script = ExtResource("1_stgpv")

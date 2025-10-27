@@ -51,7 +51,7 @@ func _process(delta: float) -> void:
 	
 func attack_enemy(enemy):
 	if can_attack:
-		var tongue = load("res://Towers/tongue.tscn").instantiate()
+		var tongue = load("res://Towers/Attacks/tongue.gd").instantiate()
 		add_child(tongue)
 		tongue.attack(enemy)
 		can_attack = false

@@ -33,7 +33,9 @@ var waves := [
 	},
 	{
 		"enemies": [
-			{"type": "res://Enemies/fly.tscn", "count": 25, "spawn_rate": 4}
+			{"type": "res://Enemies/fly.tscn", "count": 25, "spawn_rate": 4},
+			{"type": "res://Enemies/silverfish.tscn", "count": 25, "spawn_rate": 4},
+			{"type": "res://Enemies/snake.tscn", "count": 25, "spawn_rate": 4}
 		]
 	},
 	{

@@ -3,6 +3,8 @@ extends Node2D
 @export var enemy_path :  Path2D
 @export var tbw := 5
 
+var auto_start = false
+
 signal UpdateCoins()
 
 signal wave_done()
@@ -49,7 +51,12 @@ func spawn_wave(wave: Dictionary) -> void:
 	#await get_tree().create_timer(tbw).timeout
 	#start_wave(current_wave)
 	can_start = true
-	get_child(0).text = "Next wave"
+	if auto_start:
+		start_wave(current_wave)
+		get_child(0).text = "Pause"
+	else:
+		get_child(0).text = "Next wave"
+		
 	
 func spawn_enemy(scene: PackedScene) -> void:
 	var enemy = scene.instantiate()
@@ -75,3 +82,8 @@ func _on_start_pressed() -> void:
 
 func _on_enemy_death(amount: int):
 	UpdateCoins.emit(amount)
+
+
+func _on_toggle_pressed() -> void:
+	auto_start = !auto_start
+	pass # Replace with function body.
