@@ -1,6 +1,6 @@
-[gd_scene load_steps=18 format=3 uid="uid://dlif3jhll3et0"]
+[gd_scene load_steps=18 format=3 uid="uid://cbfv6tb388mn"]
 
-[ext_resource type="Script" uid="uid://bxkga378ti4cr" path="res://Cards/wizard_card.gd" id="1_0k6go"]
+[ext_resource type="Script" path="res://Cards/wizard_card.gd" id="1_0k6go"]
 [ext_resource type="Texture2D" uid="uid://d13qw8byrd6ij" path="res://assets/sprites/card.png" id="2_0k6go"]
 [ext_resource type="Texture2D" uid="uid://x53dxetnvu3c" path="res://assets/sprites/WizardFrog.png" id="3_0k6go"]
 [ext_resource type="Texture2D" uid="uid://ju45ihus1wvg" path="res://assets/sprites/wizardfrogtop.png" id="4_ekddo"]
