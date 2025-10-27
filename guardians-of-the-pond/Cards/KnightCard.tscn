@@ -108,12 +108,12 @@ sprite_frames = SubResource("SpriteFrames_wg53t")
 animation = &"new_animation"
 autoplay = "new_animation"
 
-[node name="Label" type="Label" parent="card"]
+[node name="Label" type="Label" parent="card/CollisionShape2D"]
 texture_filter = 1
-offset_left = -65.99997
-offset_top = -7.0000076
-offset_right = 72.0
-offset_bottom = 67.99999
+offset_left = -65.49997
+offset_top = -6.5000076
+offset_right = 72.5
+offset_bottom = 68.49999
 text = "The Slashing Frog
 Cost: 50 coins"
 label_settings = SubResource("LabelSettings_3dts0")

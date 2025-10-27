@@ -25,6 +25,7 @@ scale = Vector2(1.25, 1.05469)
 texture = ExtResource("2_gg6i1")
 
 [node name="Button" type="Button" parent="."]
+texture_filter = 1
 layout_mode = 0
 offset_left = 46.0
 offset_top = 840.0
