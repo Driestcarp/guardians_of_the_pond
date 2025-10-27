@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 
 func you_lose(reason_to_your_loss):
 	print(reason_to_your_loss)
-	var overlay_screen = load("res://lose_screen.tscn").instantiate()
+	var overlay_screen = load("res://common/lose_screen.tscn").instantiate()
 	overlay_screen.reason = reason_to_your_loss
 	overlay_screen.z_index = 999
 
@@ -35,7 +35,7 @@ func you_lose(reason_to_your_loss):
 func you_win():
 	print("YOU WON!")
 	var overlay_screen = load("res://common/win_screen.tscn").instantiate()
-	overlay_screen.text = "Level 1 cleared, you got a new card in the Deckbuilder to check out!"
+	overlay_screen.text = "Level 2 cleared, you got a new card in the Deckbuilder to check out!"
 	overlay_screen.z_index = 999
 	var root = get_tree().root
 	root.add_child(overlay_screen)

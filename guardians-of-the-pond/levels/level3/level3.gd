@@ -33,9 +33,14 @@ func you_lose(reason_to_your_loss):
 func you_win():
 	print("YOU WON!")
 	var overlay_screen = load("res://common/win_screen.tscn").instantiate()
-	overlay_screen.text = "Level 1 cleared, you got new frogs in the Deck builder to check out!"
+	overlay_screen.text = "Level 3 cleared, you got new frogs in the Deck builder to check out!"
 	overlay_screen.z_index = 999
 	var root = get_tree().root
 	root.add_child(overlay_screen)
 	get_tree().paused = true
+	
+	if !SaveManager.has_card("Wizard"):
+		SaveManager.add_to_collection("Wizard", 5)
+	#if !SaveManager.is_level_unlocked(3):
+	#	SaveManager.unlock_level(3)
 	
