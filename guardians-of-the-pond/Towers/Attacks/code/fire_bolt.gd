@@ -4,16 +4,19 @@ var damage_amount
 var speed = 1000
 var enemy : PathFollow2D
 var explode = false
+var explotion_area : Area2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sprite = $AnimatedSprite2D
+	explotion_area = $explotion
+	explotion_area.scale = Vector2(0,0)
 	#sprite.sprite_frames.set_animation_speed("run", attack_speed)
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if !enemy:
+	if !enemy and !explode:
 		queue_free()
 		return
 	if explode:
@@ -33,5 +36,14 @@ func _process(delta: float) -> void:
 
 func _on_bolt_body_entered(body: Node2D) -> void:
 	if body.get_parent() == enemy:
+		explotion_area.scale = Vector2(1,1)
 		explode = true
+		await get_tree().create_timer(0.4).timeout
+		queue_free()
 		# set time, then die
+
+
+func _on_explotion_body_entered(body: Node2D) -> void:
+	if body:
+		body.take_damage(damage_amount)
+	pass # Replace with function body.

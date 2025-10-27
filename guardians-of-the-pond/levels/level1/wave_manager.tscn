@@ -12,4 +12,12 @@ offset_bottom = 50.0
 scale = Vector2(2, 2)
 text = "Start"
 
+[node name="toggle" type="Button" parent="."]
+offset_top = 125.0
+offset_right = 75.0
+offset_bottom = 175.0
+scale = Vector2(2, 2)
+text = "Auto "
+
 [connection signal="pressed" from="start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="toggle" to="." method="_on_button_pressed"]
