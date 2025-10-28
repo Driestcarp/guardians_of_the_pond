@@ -33,7 +33,9 @@ func you_lose(reason_to_your_loss):
 
 
 func you_win():
-	print("YOU WON!")
+	if hp <= 0:
+		return
+
 	var overlay_screen = load("res://common/win_screen.tscn").instantiate()
 	overlay_screen.text = "Level 2 cleared, you got a new card in the Deckbuilder to check out!"
 	overlay_screen.z_index = 999

@@ -31,7 +31,9 @@ func you_lose(reason_to_your_loss):
 	get_tree().paused = true
 
 func you_win():
-	print("YOU WON!")
+	if hp <= 0:
+		return
+
 	var overlay_screen = load("res://common/win_screen.tscn").instantiate()
 	overlay_screen.text = "Level 3 cleared, you got new frogs in the Deck builder to check out!"
 	overlay_screen.z_index = 999

@@ -7,9 +7,26 @@ var waves := [
 		"enemies": [
 			{
 				"type": "res://Enemies/mosquito.tscn",
-				"count": 8,
-				"spawn_rate": 1.5
-			}
+				"count": 2,
+				"spawn_rate": 1
+			},
+			{
+				"type": "res://Enemies/fly.tscn",
+				"count": 2,
+				"spawn_rate": 1
+			},
+			{
+				"type": "res://Enemies/mosquito.tscn",
+				"count": 2,
+				"spawn_rate": 1
+			},
+			{
+				"type": "res://Enemies/fly.tscn",
+				"count": 2,
+				"spawn_rate": 1
+			},
+
+
 		]
 	},
 	# Wave 2 - Mixed flies and mosquitos
@@ -18,18 +35,23 @@ var waves := [
 			{
 				"type": "res://Enemies/fly.tscn",
 				"count": 3,
-				"spawn_rate": 2
+				"spawn_rate": 1
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
 				"count": 3,
-				"spawn_rate": 1.8
+				"spawn_rate": 1
 			},
 			{
 				"type": "res://Enemies/fly.tscn",
 				"count": 3,
-				"spawn_rate": 2
-			}
+				"spawn_rate": 1
+			},
+			{
+				"type": "res://Enemies/mosquito.tscn",
+				"count": 3,
+				"spawn_rate": 1
+			},
 		]
 	},
 	# Wave 3 - More mosquitos
@@ -67,7 +89,7 @@ var waves := [
 		"enemies": [
 			{
 				"type": "res://Enemies/cockroach.tscn",
-				"count": 12,
+				"count": 8,
 				"spawn_rate": 1
 			}
 		]
@@ -77,37 +99,37 @@ var waves := [
 		"enemies": [
 			{
 				"type": "res://Enemies/fly.tscn",
-				"count": 2,
-				"spawn_rate": 3
+				"count": 4,
+				"spawn_rate": 6
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
-				"count": 2,
+				"count": 4,
 				"spawn_rate": 2
 			},
 			{
 				"type": "res://Enemies/cockroach.tscn",
-				"count": 2,
+				"count": 4,
 				"spawn_rate": 1
 			},
 			{
 				"type": "res://Enemies/fly.tscn",
-				"count": 2,
-				"spawn_rate": 3
+				"count": 4,
+				"spawn_rate": 6
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
-				"count": 2,
+				"count": 4,
 				"spawn_rate": 2
 			},
 			{
 				"type": "res://Enemies/cockroach.tscn",
-				"count": 2,
+				"count": 4,
 				"spawn_rate": 1
 			},
 			{
 				"type": "res://Enemies/fly.tscn",
-				"count": 3,
+				"count": 4,
 				"spawn_rate": 3
 			}
 		]
@@ -117,8 +139,8 @@ var waves := [
 		"enemies": [
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 10,
-				"spawn_rate": 1.5
+				"count": 20,
+				"spawn_rate": 3
 			}
 		]
 	},
@@ -127,32 +149,32 @@ var waves := [
 		"enemies": [
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 2,
+				"count": 4,
 				"spawn_rate": 1.8
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
-				"count": 2,
+				"count": 4,
 				"spawn_rate": 2.5
 			},
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 2,
+				"count": 4,
 				"spawn_rate": 1.8
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
-				"count": 2,
+				"count": 4,
 				"spawn_rate": 2.5
 			},
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 3,
+				"count": 6,
 				"spawn_rate": 1.8
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
-				"count": 3,
+				"count": 6,
 				"spawn_rate": 2.5
 			}
 		]
@@ -163,7 +185,7 @@ var waves := [
 			{
 				"type": "res://Enemies/fly.tscn",
 				"count": 50,
-				"spawn_rate": 4
+				"spawn_rate": 5
 			}
 		]
 	},
@@ -172,37 +194,37 @@ var waves := [
 		"enemies": [
 			{
 				"type": "res://Enemies/cockroach.tscn",
-				"count": 2,
-				"spawn_rate": 1.2
+				"count": 3,
+				"spawn_rate": 1.5
 			},
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 2,
-				"spawn_rate": 2
+				"count": 6,
+				"spawn_rate": 3
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
-				"count": 2,
-				"spawn_rate": 2.5
+				"count": 8,
+				"spawn_rate": 8
 			},
 			{
 				"type": "res://Enemies/fly.tscn",
-				"count": 3,
+				"count": 6,
 				"spawn_rate": 3.5
 			},
 			{
 				"type": "res://Enemies/cockroach.tscn",
-				"count": 2,
+				"count": 3,
 				"spawn_rate": 1.2
 			},
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 2,
-				"spawn_rate": 2
+				"count": 6,
+				"spawn_rate": 3
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
-				"count": 2,
+				"count": 4,
 				"spawn_rate": 2.5
 			},
 			{
@@ -232,27 +254,27 @@ var waves := [
 			},
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 3,
+				"count": 4,
 				"spawn_rate": 2
 			},
 			{
 				"type": "res://Enemies/snake.tscn",
-				"count": 2,
+				"count": 3,
 				"spawn_rate": 1.5
 			},
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 3,
+				"count": 4,
 				"spawn_rate": 2
 			},
 			{
 				"type": "res://Enemies/snake.tscn",
-				"count": 2,
+				"count": 3,
 				"spawn_rate": 1.5
 			},
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 3,
+				"count": 4,
 				"spawn_rate": 2
 			}
 		]
@@ -262,22 +284,22 @@ var waves := [
 		"enemies": [
 			{
 				"type": "res://Enemies/fly.tscn",
-				"count": 3,
+				"count": 6,
 				"spawn_rate": 4.5
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
-				"count": 3,
+				"count": 8,
 				"spawn_rate": 3
 			},
 			{
 				"type": "res://Enemies/fly.tscn",
-				"count": 3,
+				"count": 6,
 				"spawn_rate": 4.5
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
-				"count": 3,
+				"count": 4,
 				"spawn_rate": 3
 			},
 			{
@@ -292,83 +314,72 @@ var waves := [
 		"enemies": [
 			{
 				"type": "res://Enemies/snake.tscn",
-				"count": 2,
-				"spawn_rate": 1.8
-			},
-			{
-				"type": "res://Enemies/cockroach.tscn",
-				"count": 2,
-				"spawn_rate": 1.5
-			},
-			{
-				"type": "res://Enemies/silverfish.tscn",
-				"count": 2,
-				"spawn_rate": 2.2
-			},
-			{
-				"type": "res://Enemies/snake.tscn",
-				"count": 2,
-				"spawn_rate": 1.8
-			},
-			{
-				"type": "res://Enemies/cockroach.tscn",
-				"count": 2,
-				"spawn_rate": 1.5
-			},
-			{
-				"type": "res://Enemies/silverfish.tscn",
-				"count": 2,
-				"spawn_rate": 2.2
-			},
-			{
-				"type": "res://Enemies/snake.tscn",
-				"count": 3,
-				"spawn_rate": 1.8
-			}
-		]
-	},
-	# Wave 15 - BOSS WAVE - Everything
-	{
-		"enemies": [
-			{
-				"type": "res://Enemies/snake.tscn",
-				"count": 3,
+				"count": 4,
 				"spawn_rate": 2
 			},
 			{
 				"type": "res://Enemies/cockroach.tscn",
-				"count": 3,
-				"spawn_rate": 1.5
+				"count": 6,
+				"spawn_rate": 3
 			},
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 3,
-				"spawn_rate": 2.5
-			},
-			{
-				"type": "res://Enemies/mosquito.tscn",
-				"count": 5,
-				"spawn_rate": 3.5
-			},
-			{
-				"type": "res://Enemies/fly.tscn",
-				"count": 8,
+				"count": 10,
 				"spawn_rate": 5
 			},
 			{
 				"type": "res://Enemies/snake.tscn",
-				"count": 3,
+				"count": 4,
 				"spawn_rate": 2
 			},
 			{
 				"type": "res://Enemies/cockroach.tscn",
-				"count": 3,
-				"spawn_rate": 1.5
+				"count": 6,
+				"spawn_rate": 3
 			},
 			{
 				"type": "res://Enemies/silverfish.tscn",
-				"count": 3,
-				"spawn_rate": 2.5
+				"count": 10,
+				"spawn_rate": 5
+			},
+			{
+				"type": "res://Enemies/snake.tscn",
+				"count": 4,
+				"spawn_rate": 2
+			}
+		]
+	},
+	# Wave 15 - Bird introduction
+	{
+		"enemies": [
+			{
+			
+				
+				"type": "res://Enemies/bird.tscn",
+				"count": 1,
+				"spawn_rate": 1
+				
+			}
+		]
+	},
+
+	# Wave 16 - BOSS WAVE - Everything
+	{
+		"enemies": [
+			{
+				"type": "res://Enemies/snake.tscn",
+				"count": 5,
+				"spawn_rate": 2
+			},
+			{
+				"type": "res://Enemies/cockroach.tscn",
+				"count": 6,
+				"spawn_rate": 3
+			},
+			{
+				"type": "res://Enemies/silverfish.tscn",
+				"count": 6,
+				"spawn_rate": 3
 			},
 			{
 				"type": "res://Enemies/mosquito.tscn",
@@ -377,7 +388,47 @@ var waves := [
 			},
 			{
 				"type": "res://Enemies/fly.tscn",
-				"count": 10,
+				"count": 20,
+				"spawn_rate": 10
+			},
+			{
+				"type": "res://Enemies/bird.tscn",
+				"count": 1,
+				"spawn_rate": 1
+			},
+			{
+				"type": "res://Enemies/snake.tscn",
+				"count": 5,
+				"spawn_rate": 2
+			},
+			{
+				"type": "res://Enemies/cockroach.tscn",
+				"count": 6,
+				"spawn_rate": 2
+			},
+			{
+				"type": "res://Enemies/silverfish.tscn",
+				"count": 5,
+				"spawn_rate": 2.5
+			},
+			{
+				"type": "res://Enemies/mosquito.tscn",
+				"count": 7,
+				"spawn_rate": 3.5
+			},
+			{
+				"type": "res://Enemies/fly.tscn",
+				"count": 20,
+				"spawn_rate": 10
+			},
+			{
+				"type": "res://Enemies/bird.tscn",
+				"count": 1,
+				"spawn_rate": 1
+			},
+			{
+				"type": "res://Enemies/fly.tscn",
+				"count": 20,
 				"spawn_rate": 5
 			}
 		]

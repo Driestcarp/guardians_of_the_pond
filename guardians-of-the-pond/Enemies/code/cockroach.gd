@@ -28,7 +28,7 @@ func flash_hurt() -> void:
 		
 func die():
 	
-	death.emit(RandomCoins.get_random_coins())
+	death.emit(4)
 	queue_free()
 	get_parent().queue_free()
 

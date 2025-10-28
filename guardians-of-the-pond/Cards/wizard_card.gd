@@ -6,7 +6,7 @@ var frog : Area2D
 var card : Area2D
 var player_hand : Node2D
 
-const cost = 40
+const cost = 35
 
 var is_hovering = false
 var picked_up = false

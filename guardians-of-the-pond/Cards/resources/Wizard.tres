@@ -6,5 +6,6 @@
 script = ExtResource("1_mxns2")
 card_id = "Wizard"
 card_name = "Wizard Frog"
+cost = 35
 description = "MAGIC"
 metadata/_custom_type_script = "uid://ma0fsirylu71"

@@ -9,7 +9,6 @@ func _ready() -> void:
 func init(card_id: String):
 	data = card_id
 	var builder = get_parent().get_parent().get_parent().get_parent()
-	print(builder)
 	builder.connect("updateCardCount", Callable(self, "_onCountUpdate"))
 
 func _onCountUpdate(count: int, card_id):

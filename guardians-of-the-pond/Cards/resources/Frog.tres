@@ -6,7 +6,7 @@
 script = ExtResource("1_o46w1")
 card_id = "Frog"
 card_name = "Frog"
-cost = 10
+cost = 20
 attack = 1
 description = "This frog licks enemies to death"
 metadata/_custom_type_script = "uid://ma0fsirylu71"

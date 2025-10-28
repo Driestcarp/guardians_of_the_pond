@@ -1,5 +1,5 @@
 extends CharacterBody2D
-@export var speed = 300
+@export var speed = 200
 @export var damage_amount = 1
 @export var max_hp: int = 8
 var hp: int
@@ -27,7 +27,7 @@ func flash_hurt() -> void:
 	modulate.b = 1
 		
 func die():
-	death.emit(RandomCoins.get_random_coins())
+	death.emit(2)
 	queue_free()
 	get_parent().queue_free()
 

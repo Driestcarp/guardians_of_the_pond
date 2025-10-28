@@ -41,8 +41,9 @@ offset_top = -8.0
 offset_right = 39.5
 offset_bottom = 54.0
 theme_override_font_sizes/font_size = 60
-text = "Lightning Spell!
+text = "Lightning Spell
 Ka-Chow!
+
 Cost: 5 coins"
 label_settings = SubResource("LabelSettings_tdwkb")
 autowrap_mode = 3
