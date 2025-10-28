@@ -43,7 +43,7 @@ offset_bottom = 54.0
 theme_override_font_sizes/font_size = 60
 text = "Lightning Spell!
 Ka-Chow!
-Cost: 20 coins"
+Cost: 5 coins"
 label_settings = SubResource("LabelSettings_tdwkb")
 autowrap_mode = 3
 

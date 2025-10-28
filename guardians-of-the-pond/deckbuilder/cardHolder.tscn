@@ -7,7 +7,7 @@
 font_size = 24
 
 [node name="CardHolder" type="Control"]
-custom_minimum_size = Vector2(300, 160)
+custom_minimum_size = Vector2(300, 340)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 94.0

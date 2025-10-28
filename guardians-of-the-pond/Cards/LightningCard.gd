@@ -4,7 +4,9 @@ var damage_area : Area2D
 var card : Area2D
 var player_hand : Node2D
 
-const cost := 20
+@export var damage := 5
+
+const cost := 5
 
 var is_hovering = false
 var picked_up = false
@@ -53,7 +55,7 @@ func _process(delta: float) -> void:
 			position.x = x_pos_before_pickup
 		else:
 			for fly in flies_in_area:
-				fly.take_damage(5)
+				fly.take_damage(damage)
 			remove.emit(self, cost)
 			queue_free()
 		

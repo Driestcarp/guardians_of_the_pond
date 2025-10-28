@@ -22,6 +22,7 @@ func _ready() -> void:
 	lvl_list.append(MRR)
 	lvl_list.append(Level2Waves)
 	lvl_list.append(WaveDataLvl3)
+	lvl_list.append(Death)
 	WaveData = lvl_list[current_level - 1]
 	print(lvl_list)
 	print(WaveData)
