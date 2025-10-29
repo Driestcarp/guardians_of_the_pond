@@ -23,6 +23,7 @@ WaveDataLvl2="*res://levels/wavedata/waveDataLvl2.gd"
 Level2Waves="*res://levels/wavedata/level2_waves.gd"
 Death="*res://levels/wavedata/death.gd"
 ez_win="*res://levels/wavedata/message.gd"
+TeaserLvl="*res://levels/wavedata/teaser_lvl.gd"
 
 [display]
 
