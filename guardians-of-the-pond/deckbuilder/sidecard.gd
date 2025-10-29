@@ -9,11 +9,11 @@ func _ready() -> void:
 
 func set_card(data: CardData):
 	card_data = data
-	$Sprite2D/NameLabel.text = data.card_name
+	$NameLabel.text = data.card_name
 
 func _updateCount(count: int, card_id: String):
 	if card_id == card_data.card_id:
-		$Sprite2D/CountLabel.text = str(count)
+		$CountLabel.text = str(count)
 
 
 func _on_gui_input(event: InputEvent) -> void:
