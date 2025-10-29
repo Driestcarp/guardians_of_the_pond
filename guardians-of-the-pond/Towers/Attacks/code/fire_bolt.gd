@@ -5,6 +5,7 @@ var speed = 1000
 var enemy : PathFollow2D
 var explode = false
 var explotion_area : Area2D
+var life_time = 0.4
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sprite = $AnimatedSprite2D
@@ -38,7 +39,7 @@ func _on_bolt_body_entered(body: Node2D) -> void:
 	if body.get_parent() == enemy:
 		explotion_area.scale = Vector2(1,1)
 		explode = true
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(life_time).timeout
 		queue_free()
 		# set time, then die
 

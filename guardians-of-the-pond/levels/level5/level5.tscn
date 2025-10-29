@@ -310,7 +310,6 @@ _data = {
 }
 point_count = 91
 
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1r1r"]
 bg_color = Color(0.15621978, 0.6516395, 0.8541079, 1)
 corner_radius_top_left = 200
@@ -355,6 +354,7 @@ position = Vector2(1817, 944)
 position = Vector2(965, 988)
 
 [node name="Coincount" parent="." instance=ExtResource("7_gogrq")]
+visible = false
 position = Vector2(1680, 59)
 scale = Vector2(1.5, 1.5)
 
@@ -369,3 +369,8 @@ offset_right = 2287.0
 offset_bottom = 826.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1r1r")
+
+[node name="level_path2" type="Path2D" parent="."]
+z_index = 1
+position = Vector2(98, 1)
+curve = SubResource("Curve2D_ogi8c")
