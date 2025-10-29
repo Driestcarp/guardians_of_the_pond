@@ -27,7 +27,7 @@ func flash_hurt() -> void:
 	modulate.b = 1
 		
 func die():
-	death.emit(1)
+	death.emit(2)
 
 	queue_free()
 	get_parent().queue_free()

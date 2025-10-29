@@ -6,7 +6,7 @@ var frog : Area2D
 var card : Area2D
 var player_hand : Node2D
 
-const cost = 40
+const cost = 35
 
 var is_hovering = false
 var picked_up = false
@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 			position.y = y_pos_before_pickup
 			position.x = x_pos_before_pickup
 		else:
-			var tower_scene = load("res://Towers/tongue_frog.tscn")
+			var tower_scene = load("res://Towers/wizard_frog.tscn")
 			var tower_instance = tower_scene.instantiate()
 			tower_instance.position = get_global_mouse_position()
 			player_hand.get_parent().get_child(4).add_child(tower_instance)

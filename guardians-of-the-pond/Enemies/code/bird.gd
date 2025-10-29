@@ -1,8 +1,8 @@
 extends CharacterBody2D
-@export var speed = 100
-@export var max_hp: int = 100
+@export var speed = 60
+@export var max_hp: int = 250
 var hp: int
-var damage_amount = 25
+var damage_amount = 50
 
 signal death()
 
@@ -10,6 +10,7 @@ signal death()
 func _ready() -> void:
 	get_parent().progress_ratio = 0.0
 	hp = max_hp
+	z_index = 99
 	pass # Replace with function body.
 
 		
@@ -30,7 +31,7 @@ func flash_hurt() -> void:
 	return
 		
 func die():
-	death.emit(1000000)
+	death.emit(100)
 	queue_free()
 	get_parent().queue_free()
 

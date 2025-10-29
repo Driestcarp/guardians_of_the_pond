@@ -27,7 +27,7 @@ layout_mode = 2
 [node name="CollectionGrid" type="GridContainer" parent="HSplitContainer/CollectionPanel"]
 custom_minimum_size = Vector2(960, 1080)
 layout_mode = 2
-columns = 4
+columns = 3
 
 [node name="DeckPanel" type="VBoxContainer" parent="HSplitContainer"]
 layout_mode = 2

@@ -98,8 +98,10 @@ offset_left = -65.99997
 offset_top = -7.0000076
 offset_right = 72.0
 offset_bottom = 67.99999
-text = "This frog licks stuff to death. Yum
-Cost: 10 coins"
+text = "The Frog 
+
+
+Cost: 20 coins"
 label_settings = SubResource("LabelSettings_3dts0")
 autowrap_mode = 3
 

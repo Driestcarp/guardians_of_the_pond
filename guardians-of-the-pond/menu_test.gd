@@ -9,12 +9,7 @@ func _ready() -> void:
 
 func _on_button_pressed() -> void:
 	pass # Replace with function body.
-	
 
-func _on_button_2_pressed() -> void:
-	get_tree().paused = !get_tree().paused
-	
-	pass # Replace with function body.
 
 func _on_button_3_pressed() -> void:
 	get_tree().change_scene_to_file("res://menu/main_screen.tscn")

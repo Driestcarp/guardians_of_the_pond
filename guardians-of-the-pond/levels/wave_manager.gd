@@ -19,9 +19,10 @@ var spawning := false
 func _ready() -> void:
 	current_level = get_parent().get_parent().name.to_int()
 	print("current_level: ", current_level)
-	lvl_list.append(WaveDataLvl1)
-	lvl_list.append(WaveDataLvl2)
-	lvl_list.append(WaveDataLvl3)
+	lvl_list.append(Level2Waves)
+	lvl_list.append(Level2Waves)
+	lvl_list.append(Level2Waves)
+	lvl_list.append(Level2Waves)
 	WaveData = lvl_list[current_level - 1]
 	print(lvl_list)
 	print(WaveData)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://onx0pg3l617y"]
+[gd_scene load_steps=14 format=3 uid="uid://2xm0504cya68"]
 
 [ext_resource type="Script" uid="uid://cqxck0ie2cey5" path="res://Enemies/code/bird.gd" id="1_btrmb"]
 [ext_resource type="Texture2D" uid="uid://xmqgcaxgm4f0" path="res://assets/sprites/crow.png" id="2_5epo7"]
@@ -78,6 +78,7 @@ animations = [{
 
 [node name="Bird" type="CharacterBody2D"]
 rotation = -1.5708
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_btrmb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

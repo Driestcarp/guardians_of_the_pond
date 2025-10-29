@@ -21,10 +21,6 @@ offset_bottom = 101.0
 layout_mode = 2
 text = "Start"
 
-[node name="Button2" type="Button" parent="VBoxContainer"]
-layout_mode = 2
-text = "Options"
-
 [node name="Button3" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 text = "Quit"
@@ -35,6 +31,5 @@ layout_mode = 2
 text = "Die"
 
 [connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="VBoxContainer/Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="VBoxContainer/die" to="." method="_on_die_pressed"]

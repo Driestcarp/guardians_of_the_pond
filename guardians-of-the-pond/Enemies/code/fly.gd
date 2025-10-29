@@ -1,6 +1,6 @@
 extends CharacterBody2D
 @export var speed = 125
-@export var max_hp: int = 3
+@export var max_hp: int = 5
 var hp: int
 var damage_amount = 1
 
@@ -41,7 +41,8 @@ func flash_hurt() -> void:
 		sprite.frame = f   # sync frame back
 		
 func die():
-	death.emit(1)
+	
+	death.emit(RandomCoins.get_random_coins())
 	queue_free()
 	get_parent().queue_free()
 

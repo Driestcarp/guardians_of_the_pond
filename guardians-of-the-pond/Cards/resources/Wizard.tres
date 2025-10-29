@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3 uid="uid://c87myjvpr73yq"]
+
+[ext_resource type="Script" uid="uid://ma0fsirylu71" path="res://Cards/card_data.gd" id="1_mxns2"]
+
+[resource]
+script = ExtResource("1_mxns2")
+card_id = "Wizard"
+card_name = "Wizard Frog"
+cost = 35
+description = "MAGIC"
+metadata/_custom_type_script = "uid://ma0fsirylu71"
