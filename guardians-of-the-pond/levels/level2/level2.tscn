@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=4 uid="uid://dp6xh7svwn6f8"]
+[gd_scene load_steps=12 format=4 uid="uid://dp6xh7svwn6f8"]
 
 [ext_resource type="Script" uid="uid://dhamc6gutatx2" path="res://levels/level2/level2.gd" id="1_tbwgw"]
 [ext_resource type="Texture2D" uid="uid://q6cjnjedldtk" path="res://assets/grass_tileset_64x64.png" id="2_0hs1l"]
 [ext_resource type="PackedScene" uid="uid://b2tw8hh58e53a" path="res://levels/wave_manager.tscn" id="3_lq7i0"]
 [ext_resource type="PackedScene" uid="uid://ctbe15pfn81ur" path="res://Cards/playerHand.tscn" id="5_k75au"]
 [ext_resource type="PackedScene" uid="uid://exy8yrhj3at0" path="res://common/displayboard.tscn" id="6_8c1r3"]
+[ext_resource type="PackedScene" uid="uid://k8xwxn6servw" path="res://common/midscreentitle.tscn" id="7_ho0tc"]
 [ext_resource type="PackedScene" uid="uid://duxs27x03fi1n" path="res://common/coincount.tscn" id="7_q8uqh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vdts3"]
@@ -280,3 +281,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_0tu8k")
 [node name="Coincount" parent="." instance=ExtResource("7_q8uqh")]
 position = Vector2(1680, 59)
 scale = Vector2(1.5, 1.5)
+
+[node name="Midscreentitle" parent="." instance=ExtResource("7_ho0tc")]
+texture_filter = 1
+position = Vector2(960, 200)

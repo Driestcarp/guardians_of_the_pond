@@ -16,10 +16,15 @@ signal all_waves_done()
 
 var current_wave := 0
 var spawning := false
+var horn_sound : AudioStreamPlayer2D
+var win_sound : AudioStreamPlayer2D
 
 func _ready() -> void:
+	horn_sound = $horn
+	win_sound = $win
 	current_level = get_parent().get_parent().name.to_int()
 	print("current_level: ", current_level)
+	lvl_list.append(Level2Waves)
 	lvl_list.append(Level2Waves)
 	lvl_list.append(Level2Waves)
 	lvl_list.append(Level2Waves)
@@ -31,6 +36,7 @@ func _ready() -> void:
 	#start_wave(current_wave)
 	
 func start_wave(wave_index: int) -> void:
+	horn_sound.play()
 	if wave_index >= WaveData.waves.size():
 		spawning = false
 		print("ALL WAVES COMPLETED!")
@@ -61,6 +67,7 @@ func spawn_wave(wave: Dictionary) -> void:
 	current_wave = current_wave + 1
 	if current_wave >= WaveData.waves.size():
 		print("ALL WAVES DONE!")
+		win_sound.play()
 		all_waves_done.emit()
 	#await get_tree().create_timer(tbw).timeout
 	#start_wave(current_wave)

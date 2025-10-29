@@ -116,7 +116,7 @@ offset_bottom = 67.5
 text = "The Wizard Frog
 
 
-Cost: 40 coins"
+Cost: 35 coins"
 label_settings = SubResource("LabelSettings_0k6go")
 autowrap_mode = 3
 

@@ -8,7 +8,7 @@ func _ready() -> void:
 	$"../level_path/WaveManager2".connect("new_wave", Callable(self, "_on_new_wave"))
 
 func _on_new_wave(currWave: int) -> void:
-	$Label.text = "* Wave: " + str(currWave + 1) + " is incomming *"
+	$Label.text = "* Wave " + str(currWave + 1) + " is incomming *"
 	var tween = get_tree().create_tween()
 	tween.tween_property($Label, "modulate:a", 1, 1.0)
 	tween.play()
