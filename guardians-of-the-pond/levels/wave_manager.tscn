@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://b2tw8hh58e53a"]
+[gd_scene load_steps=8 format=3 uid="uid://b2tw8hh58e53a"]
 
 [ext_resource type="Script" uid="uid://b35xg85ureig6" path="res://levels/wave_manager.gd" id="1_3m5ww"]
 [ext_resource type="Texture2D" uid="uid://bh8s8ub00a8dx" path="res://assets/sprites/buttons/displayboardbutton.png" id="2_ndmty"]
 [ext_resource type="AudioStream" uid="uid://cecpwmoy7ukhi" path="res://assets/audio/mega-horn-398654.mp3" id="3_vjp28"]
 [ext_resource type="AudioStream" uid="uid://dkqdswslyqr64" path="res://assets/audio/crowd-cheer-ii-6263.mp3" id="4_ro4kk"]
+[ext_resource type="AudioStream" uid="uid://cwkoh48hbbkyd" path="res://assets/audio/music.mp3" id="5_4s2gx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ndmty"]
 font_size = 26
@@ -55,7 +56,6 @@ label_settings = SubResource("LabelSettings_vjp28")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-
 [node name="Quitbutton" type="TextureButton" parent="."]
 texture_filter = 1
 offset_left = 2456.0
@@ -78,13 +78,18 @@ vertical_alignment = 1
 [node name="horn" type="AudioStreamPlayer2D" parent="."]
 process_mode = 3
 stream = ExtResource("3_vjp28")
-volume_db = -5.0
+volume_db = -15.0
 
 [node name="win" type="AudioStreamPlayer2D" parent="."]
 process_mode = 3
 position = Vector2(-1.5258789e-05, 0)
 stream = ExtResource("4_ro4kk")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_4s2gx")
+volume_db = -15.0
+autoplay = true
+parameters/looping = true
 
 [connection signal="button_down" from="Startbutton" to="." method="_on_startbutton_button_down"]
 [connection signal="pressed" from="Startbutton" to="." method="_on_start_button_pressed"]
