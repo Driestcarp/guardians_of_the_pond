@@ -1,9 +1,8 @@
-[gd_scene load_steps=13 format=4 uid="uid://cu5prug720pb4"]
+[gd_scene load_steps=12 format=4 uid="uid://cu5prug720pb4"]
 
 [ext_resource type="Script" uid="uid://fpfuyvysjm81" path="res://levels/level1/level1.gd" id="1_gw1fo"]
 [ext_resource type="Texture2D" uid="uid://q6cjnjedldtk" path="res://assets/grass_tileset_64x64.png" id="2_wa0gs"]
 [ext_resource type="PackedScene" uid="uid://b2tw8hh58e53a" path="res://levels/wave_manager.tscn" id="3_3eoiw"]
-[ext_resource type="PackedScene" uid="uid://cvbpgtdlrqvxp" path="res://menu_test.tscn" id="5_dvyrq"]
 [ext_resource type="PackedScene" uid="uid://ctbe15pfn81ur" path="res://Cards/playerHand.tscn" id="7_b3yy5"]
 [ext_resource type="PackedScene" uid="uid://k8xwxn6servw" path="res://common/midscreentitle.tscn" id="8_8yb7b"]
 [ext_resource type="PackedScene" uid="uid://exy8yrhj3at0" path="res://common/displayboard.tscn" id="8_27rla"]
@@ -341,24 +340,15 @@ curve = SubResource("Curve2D_ogi8c")
 
 [node name="WaveManager2" parent="level_path" instance=ExtResource("3_3eoiw")]
 top_level = true
-position = Vector2(59, 962)
+position = Vector2(49.999996, 964)
 scale = Vector2(0.602518, 0.606222)
 
 [node name="Towers" type="Node2D" parent="."]
 
-[node name="Control" parent="." instance=ExtResource("5_dvyrq")]
-z_index = 4
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
-size_flags_horizontal = 0
-
 [node name="PlayerHand" parent="." instance=ExtResource("7_b3yy5")]
 process_mode = 3
 z_index = 2
-position = Vector2(1817, 944)
+position = Vector2(1806, 910)
 
 [node name="displayboard" parent="." instance=ExtResource("8_27rla")]
 position = Vector2(965, 988)

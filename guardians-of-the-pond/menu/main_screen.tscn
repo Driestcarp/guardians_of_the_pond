@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bshh3jckycpf8"]
+[gd_scene load_steps=10 format=3 uid="uid://bshh3jckycpf8"]
 
 [ext_resource type="Script" uid="uid://226kr4vvwufn" path="res://menu/main_screen.gd" id="1_tlfgv"]
 [ext_resource type="Texture2D" uid="uid://b3m2rhh5qsi0u" path="res://assets/main_screen_background.png" id="2_p73h0"]
@@ -6,9 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://ebu7qtbw1qtc" path="res://assets/sprites/buttons/Startbuttonpressed.png" id="4_p73h0"]
 [ext_resource type="Texture2D" uid="uid://48toktvdfdnq" path="res://assets/sprites/buttons/Deckbuilderbutton.png" id="4_rrt4v"]
 [ext_resource type="Texture2D" uid="uid://d3auhp0rx8nic" path="res://assets/sprites/buttons/Deckbuilderbuttonpressed.png" id="5_p73h0"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_tlfgv"]
-font_size = 74
+[ext_resource type="Texture2D" uid="uid://dps17doi4ph14" path="res://assets/sprites/buttons/Quitbutton.png" id="7_n4ny4"]
+[ext_resource type="Texture2D" uid="uid://du3swygl7a7ij" path="res://assets/sprites/buttons/Quitbuttonpressed.png" id="8_i2nwd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_p73h0"]
 line_spacing = -25.0
@@ -31,31 +30,17 @@ position = Vector2(960, 540)
 scale = Vector2(10, 10)
 texture = ExtResource("2_p73h0")
 
-[node name="Button" type="Button" parent="."]
+[node name="Startbutton" type="TextureButton" parent="."]
 texture_filter = 1
-layout_mode = 0
-offset_left = 46.0
-offset_top = 840.0
-offset_right = 246.0
-offset_bottom = 940.0
-scale = Vector2(2, 2)
-
-[node name="Label" type="Label" parent="Button"]
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 100.0
-text = "Quit"
-label_settings = SubResource("LabelSettings_tlfgv")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TextureButton" type="TextureButton" parent="."]
-texture_filter = 1
-layout_mode = 0
-offset_left = 832.0
-offset_top = 522.0
-offset_right = 1088.0
-offset_bottom = 778.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_top = 400.0
+offset_right = 128.0
+offset_bottom = 656.0
+grow_horizontal = 2
 pivot_offset = Vector2(128, 128)
 texture_normal = ExtResource("3_tlfgv")
 texture_pressed = ExtResource("4_p73h0")
@@ -63,13 +48,32 @@ stretch_mode = 0
 
 [node name="Deckbuilderbuttom" type="TextureButton" parent="."]
 texture_filter = 1
-layout_mode = 0
-offset_left = 838.0
-offset_top = 737.0
-offset_right = 1094.0
-offset_bottom = 993.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_top = 600.0
+offset_right = 128.0
+offset_bottom = 856.0
+grow_horizontal = 2
 texture_normal = ExtResource("4_rrt4v")
 texture_pressed = ExtResource("5_p73h0")
+stretch_mode = 0
+
+[node name="QuitButton" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_top = 800.0
+offset_right = 128.0
+offset_bottom = 1056.0
+grow_horizontal = 2
+texture_normal = ExtResource("7_n4ny4")
+texture_pressed = ExtResource("8_i2nwd")
 stretch_mode = 0
 
 [node name="Label" type="Label" parent="."]
@@ -83,7 +87,7 @@ label_settings = SubResource("LabelSettings_p73h0")
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
-[connection signal="button_down" from="TextureButton" to="." method="_on_texture_button_button_down"]
-[connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
+[connection signal="button_down" from="Startbutton" to="." method="_on_texture_button_button_down"]
+[connection signal="button_up" from="Startbutton" to="." method="_on_texture_button_button_up"]
 [connection signal="pressed" from="Deckbuilderbuttom" to="." method="_on_deckbuilderbuttom_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

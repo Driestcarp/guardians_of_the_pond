@@ -15,9 +15,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	$coinLabel.text = "Coins " + str(coins)
+
 
 func _on_UpdateCoins(amount: int):
 	coins += amount
 	Update.emit()
-	$coinLabel.text = "Coins " + str(coins)

@@ -1,9 +1,8 @@
-[gd_scene load_steps=12 format=4 uid="uid://s5jisbrnkx6u"]
+[gd_scene load_steps=11 format=4 uid="uid://s5jisbrnkx6u"]
 
 [ext_resource type="Script" uid="uid://4iw410vctywy" path="res://levels/level3/level3.gd" id="1_mrx5w"]
 [ext_resource type="Texture2D" uid="uid://q6cjnjedldtk" path="res://assets/grass_tileset_64x64.png" id="2_qlsdb"]
 [ext_resource type="PackedScene" uid="uid://b2tw8hh58e53a" path="res://levels/wave_manager.tscn" id="3_67xsq"]
-[ext_resource type="PackedScene" uid="uid://cvbpgtdlrqvxp" path="res://menu_test.tscn" id="5_itwt0"]
 [ext_resource type="PackedScene" uid="uid://ctbe15pfn81ur" path="res://Cards/playerHand.tscn" id="6_wr6tm"]
 [ext_resource type="PackedScene" uid="uid://exy8yrhj3at0" path="res://common/displayboard.tscn" id="7_yk5bh"]
 [ext_resource type="PackedScene" uid="uid://duxs27x03fi1n" path="res://common/coincount.tscn" id="8_fjtty"]
@@ -261,15 +260,6 @@ position = Vector2(75, 935)
 scale = Vector2(0.602518, 0.606222)
 
 [node name="Towers" type="Node2D" parent="."]
-
-[node name="Control" parent="." instance=ExtResource("5_itwt0")]
-z_index = 4
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
-size_flags_horizontal = 0
 
 [node name="PlayerHand" parent="." instance=ExtResource("6_wr6tm")]
 process_mode = 3

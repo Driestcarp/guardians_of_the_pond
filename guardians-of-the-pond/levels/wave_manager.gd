@@ -58,7 +58,7 @@ func spawn_wave(wave: Dictionary) -> void:
 	
 	wave_done.emit()
 	
-	current_wave += 1
+	current_wave = current_wave + 1
 	if current_wave >= WaveData.waves.size():
 		print("ALL WAVES DONE!")
 		all_waves_done.emit()
@@ -124,5 +124,8 @@ func _on_togglebutton_pressed() -> void:
 	else:
 		$Togglebutton/ToggleLabel.text = "Auto: OFF"
 
-func _on_togglebutton_button_down() -> void:
-	pass # Replace with function body.
+
+func _on_quitbutton_pressed() -> void:
+	get_tree().change_scene_to_file("res://menu/main_screen.tscn")
+	# get_tree().quit()
+	pass # Replace with function 
