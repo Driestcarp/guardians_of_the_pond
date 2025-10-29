@@ -28,10 +28,11 @@ func _ready() -> void:
 	lvl_list.append(Level2Waves)
 	lvl_list.append(Level2Waves)
 	lvl_list.append(Level2Waves)
-	lvl_list.append(Level2Waves)
-	WaveData = lvl_list[current_level - 1]
-	print(lvl_list)
-	print(WaveData)
+	lvl_list.append(Level2Waves)  
+	if current_level == 99:
+		WaveData = TeaserLvl
+	else:
+		WaveData = lvl_list[current_level - 1]
 	enemy_path = get_parent()
 	#start_wave(current_wave)
 	
