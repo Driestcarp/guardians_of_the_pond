@@ -1,24 +1,58 @@
-[gd_scene load_steps=2 format=3 uid="uid://b2tw8hh58e53a"]
+[gd_scene load_steps=5 format=3 uid="uid://b2tw8hh58e53a"]
 
 [ext_resource type="Script" uid="uid://b35xg85ureig6" path="res://levels/wave_manager.gd" id="1_3m5ww"]
+[ext_resource type="Texture2D" uid="uid://bh8s8ub00a8dx" path="res://assets/sprites/buttons/displayboardbutton.png" id="2_ndmty"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ndmty"]
+font_size = 26
+
+[sub_resource type="LabelSettings" id="LabelSettings_vjp28"]
+font_size = 23
 
 [node name="WaveManager" type="Node2D"]
 texture_filter = 1
 script = ExtResource("1_3m5ww")
 
-[node name="start" type="Button" parent="."]
+[node name="Startbutton" type="TextureButton" parent="."]
 process_mode = 3
-offset_right = 75.0
-offset_bottom = 50.0
-scale = Vector2(2, 2)
+texture_filter = 1
+offset_right = 128.0
+offset_bottom = 84.0
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_ndmty")
+
+[node name="StartLabel" type="Label" parent="Startbutton"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 4.666667
+offset_top = 20.666668
+offset_right = 123.333336
+offset_bottom = 59.666668
 text = "Start"
+label_settings = SubResource("LabelSettings_ndmty")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="toggle" type="Button" parent="."]
-offset_top = 125.0
-offset_right = 85.0
-offset_bottom = 175.0
-scale = Vector2(2, 2)
+[node name="Togglebutton" type="TextureButton" parent="."]
+texture_filter = 1
+offset_left = 203.0
+offset_top = 1.0
+offset_right = 331.0
+offset_bottom = 85.0
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("2_ndmty")
+
+[node name="ToggleLabel" type="Label" parent="Togglebutton"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 18.666666
+offset_right = 131.0
+offset_bottom = 59.999992
 text = "Auto: OFF"
+label_settings = SubResource("LabelSettings_vjp28")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[connection signal="pressed" from="start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="toggle" to="." method="_on_toggle_pressed"]
+[connection signal="button_down" from="Startbutton" to="." method="_on_startbutton_button_down"]
+[connection signal="pressed" from="Startbutton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Togglebutton" to="." method="_on_togglebutton_pressed"]

@@ -9,6 +9,7 @@ var current_level
 var WaveData : Object
 signal UpdateCoins()
 
+signal new_wave()
 signal wave_done()
 
 signal all_waves_done()
@@ -40,6 +41,7 @@ func start_wave(wave_index: int) -> void:
 	spawn_wave(wave)
 	
 func spawn_wave(wave: Dictionary) -> void:
+	new_wave.emit(current_wave)
 	for group in wave.enemies:
 		var enemy_scene: PackedScene = load(group.type)
 		var count: int = group.count
@@ -65,9 +67,9 @@ func spawn_wave(wave: Dictionary) -> void:
 	can_start = true
 	if auto_start:
 		start_wave(current_wave)
-		get_child(0).text = "Pause"
+		$Startbutton/StartLabel.text = "Pause"
 	else:
-		get_child(0).text = "Next wave"
+		$Startbutton/StartLabel.text = "Next wave"
 		
 	
 func spawn_enemy(scene: PackedScene) -> void:
@@ -78,18 +80,17 @@ func spawn_enemy(scene: PackedScene) -> void:
 	enemy.connect("death", Callable(self, "_on_enemy_death"))
 	
 
-var can_start = true
-func _on_start_pressed() -> void:
-	if can_start:
-		start_wave(current_wave)
-		can_start = false
-		get_child(0).text = "Pause"
-	elif get_tree().paused:
-		get_tree().paused = false
-		get_child(0).text = "Pause"
-	elif !get_tree().paused:
-		get_tree().paused = true
-		get_child(0).text = "Continue"
+#func _on_start_pressed() -> void:
+#	if can_start:
+#		start_wave(current_wave)
+#		can_start = false
+#		get_child(0).text = "Pause"
+#	elif get_tree().paused:
+#		get_tree().paused = false
+#		get_child(0).text = "Pause"
+#	elif !get_tree().paused:
+#		get_tree().paused = true
+#		get_child(0).text = "Continue"
 	
 
 func _on_enemy_death(amount: int):
@@ -102,3 +103,26 @@ func _on_toggle_pressed() -> void:
 		get_child(1).text = "Auto: ON"
 	else:
 		get_child(1).text = "Auto: OFF"
+
+var can_start = true
+func _on_start_button_pressed() -> void:
+	if can_start:
+		start_wave(current_wave)
+		can_start = false
+		$Startbutton/StartLabel.text = "Pause"
+	elif get_tree().paused:
+		get_tree().paused = false
+		$Startbutton/StartLabel.text = "Pause"
+	elif !get_tree().paused:
+		get_tree().paused = true
+		$Startbutton/StartLabel.text = "Continue"
+
+func _on_togglebutton_pressed() -> void:
+	auto_start = !auto_start
+	if auto_start:
+		$Togglebutton/ToggleLabel.text = "Auto: ON"
+	else:
+		$Togglebutton/ToggleLabel.text = "Auto: OFF"
+
+func _on_togglebutton_button_down() -> void:
+	pass # Replace with function body.
